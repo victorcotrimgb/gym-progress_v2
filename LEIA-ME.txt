@@ -1,0 +1,12 @@
+GYM PROGRESS V31
+
+Correções durante treino:
+- Widget da sessão atualiza ao vivo.
+- Exercícios concluídos aparecem imediatamente no contador.
+- Séries concluídas + séries ainda abertas entram no contador.
+- Minutos atualizam automaticamente.
+- Exercício cadastrado durante uma sessão passa a integrar o treino atual.
+- Ao finalizar a sessão, o app sincroniza todos os registros feitos desde o início da sessão.
+- Proteção contra treino finalizado ficar fora da sessão.
+
+Os dados existentes e backups continuam no mesmo formato.
