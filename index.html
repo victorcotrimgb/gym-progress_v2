@@ -120,6 +120,48 @@ input,select,textarea{background:#f4f7f5;color:#08100d;border:2px solid transpar
 .timerDockPro{position:sticky;top:70px;z-index:25;background:rgba(7,12,10,.94);backdrop-filter:blur(15px);border:1px solid rgba(85,222,192,.3);border-radius:18px;padding:10px 12px;margin-bottom:12px}
 .timerDockRow{display:flex;justify-content:space-between;align-items:center}.timerValuePro{font-size:28px;font-weight:950}.timerButtonsPro{display:flex;gap:5px}.timerButtonsPro button{width:38px;height:34px;padding:0;border-radius:11px}
 @media(max-width:430px){.quickAdjustPro{grid-template-columns:repeat(3,1fr)}}
+
+.shareCard{background:linear-gradient(145deg,#111816,#080d0c);border:1px solid rgba(85,222,192,.22);border-radius:28px;padding:22px 20px;margin-bottom:14px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.shareBrand{display:flex;align-items:center;gap:9px;margin-bottom:18px}.shareBrand img{width:34px;height:34px;border-radius:10px}.shareBrand b{font-size:13px;letter-spacing:.9px}.shareBrand b span{color:var(--mint)}
+.shareEyebrow{font-size:10px;letter-spacing:1.3px;color:var(--mint);font-weight:900}.shareWorkoutName{font-size:29px;font-weight:950;margin:5px 0 4px}.shareMuscles{color:#c8d2ce;font-size:12px;line-height:1.45}
+.shareMetrics{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:18px}.shareMetric{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);border-radius:17px;padding:12px}.shareMetric .value{font-size:20px;font-weight:950}.shareMetric .label{font-size:10px;color:#95a39d;margin-top:2px}
+.sharePRBox{margin-top:14px;background:#1d1709;border:1px solid #6f5521;border-radius:18px;padding:13px}.sharePRTitle{font-size:11px;color:#f7cf68;font-weight:900}.sharePRItem{font-size:12px;margin-top:6px;color:#fff1bf}.shareFooter{margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.07);font-size:10px;color:#7e8d87}
+
+.shareOpenButton{background:linear-gradient(135deg,#4dd8b7,#23a98e);color:#03110d;font-weight:950;border-radius:15px}
+.shareModal{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.86);backdrop-filter:blur(10px);overflow-y:auto;padding:18px 12px 34px}
+.shareModalInner{width:min(560px,100%);margin:22px auto}
+.shareModalTop{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding:0 4px}
+.shareModalTitle{font-size:20px;font-weight:950}
+.shareCloseButton{width:42px;height:42px;border-radius:50%;font-size:27px;padding:0;background:#252b29;color:white;box-shadow:none}
+.shareModal .shareCard{margin:0;min-height:620px;display:flex;flex-direction:column;justify-content:center;padding:28px 24px;border-radius:30px}
+.shareModal .shareBrand{margin-bottom:28px}
+.shareModal .shareWorkoutName{font-size:34px}
+.shareModal .shareMuscles{font-size:14px;margin-top:6px}
+.shareModal .shareMetrics{margin-top:25px;gap:11px}
+.shareModal .shareMetric{padding:15px}
+.shareModal .shareMetric .value{font-size:24px}
+.shareModal .shareMetric .label{font-size:11px}
+.shareModal .sharePRBox{margin-top:20px;padding:16px}
+.shareModal .sharePRItem{font-size:13px}
+@media(max-width:430px){
+ .shareModal{padding:8px 7px 28px}
+ .shareModalInner{margin:8px auto}
+ .shareModal .shareCard{min-height:570px;padding:24px 18px}
+ .shareModal .shareWorkoutName{font-size:29px}
+}
+
+.shareMonthCount{
+  margin:22px 0 4px;text-align:center;padding:18px 10px 16px;
+  border-top:1px solid rgba(255,255,255,.07);
+  border-bottom:1px solid rgba(255,255,255,.07)
+}
+.shareMonthCount .big{
+  font-size:72px;line-height:.9;font-weight:1000;letter-spacing:-3px;
+  color:#55dec0;text-shadow:0 0 28px rgba(85,222,192,.18)
+}
+.shareMonthCount .label{margin-top:10px;font-size:12px;font-weight:900;letter-spacing:1.1px;color:#f4f8f6}
+.shareMonthCount .sub{margin-top:4px;font-size:10px;color:#8d9b95}
+@media(max-width:430px){.shareMonthCount .big{font-size:64px}}
 </style>
 </head>
 <body>
@@ -260,11 +302,27 @@ input,select,textarea{background:#f4f7f5;color:#08100d;border:2px solid transpar
       <button class="secondary" onclick="mudarDiaResumo(-1)">◀ Treino anterior</button>
       <button class="secondary" onclick="mudarDiaResumo(1)">Próximo treino ▶</button>
     </div>
+    <div style="height:10px"></div>
+    <button class="shareOpenButton" onclick="abrirCardTreinoSelecionado()">▣ Ver card do treino</button>
   </div>
   <div class="swipeHint">Deslize lateralmente sobre o resumo para mudar de dia.</div>
   <div id="resumoDataBox"></div>
 </section>
 
+
+
+<div id="shareWorkoutModal" class="shareModal hidden" onclick="fecharCardTreino(event)">
+  <div class="shareModalInner" onclick="event.stopPropagation()">
+    <div class="shareModalTop">
+      <div>
+        <div class="shareModalTitle">Card do treino</div>
+        <div class="muted" style="font-size:11px">Faça o print desta tela</div>
+      </div>
+      <button class="shareCloseButton" onclick="fecharCardTreino()">×</button>
+    </div>
+    <div id="shareWorkoutModalCard"></div>
+  </div>
+</div>
 
 <section id="view-backup" class="hidden">
   <div class="modernCard">
@@ -706,6 +764,108 @@ function muscleEmoji(name){
  if(n.includes("trap"))return "🔺";
  return "🏋️";
 }
+
+function recordesDaSessao(s){
+ const prs=[];
+ sessaoTreinos(s).forEach(t=>{
+   const prev=db.treinos.filter(x=>x.exercicioId===t.exercicioId&&new Date(x.data)<new Date(t.data));
+   if(!prev.length)return;
+   const nome=exerciseById(t.exercicioId)?.nome||exerciseName(t.exercicioId);
+   if(maxPeso(t)>Math.max(...prev.map(maxPeso)))prs.push(`🏆 ${nome} — carga ${maxPeso(t)} kg`);
+   if(bestSet1RM(t)>Math.max(...prev.map(bestSet1RM)))prs.push(`⚡ ${nome} — melhor força estimada`);
+   if(totalVolume(t)>Math.max(...prev.map(totalVolume)))prs.push(`📦 ${nome} — maior volume`);
+ });
+ return [...new Set(prs)];
+}
+function musculosDaSessao(s){
+ const set=new Set();
+ sessaoTreinos(s).forEach(t=>{
+   const m=exerciseById(t.exercicioId)?.musculo||"";
+   m.split(/[,;/]+/).map(x=>x.trim()).filter(Boolean).forEach(x=>set.add(x));
+ });
+ return [...set];
+}
+
+
+function diasAtivosNoMesDaSessao(s){
+ if(!s)return 0;
+ const d=new Date(s.data),ano=d.getFullYear(),mes=d.getMonth();
+ const dias=new Set();
+ db.sessoes.forEach(x=>{
+   const dx=new Date(x.data);
+   if(dx.getFullYear()===ano && dx.getMonth()===mes) dias.add(localDateKey(dx));
+ });
+ (db.marcacoes||[]).forEach(m=>{
+   if(!m || !m.data)return;
+   const parts=m.data.split("-").map(Number);
+   if(parts[0]===ano && (parts[1]-1)===mes && (m.tipo==="treino" || m.tipo==="cardio")) dias.add(m.data);
+ });
+ return dias.size;
+}
+
+function htmlCardTreino(s){
+ if(!s)return `<div class="shareCard"><div class="shareEyebrow">GYM PROGRESS</div><div class="shareWorkoutName">Nenhum treino selecionado</div><div class="shareMuscles">Escolha uma sessão na aba Análises.</div></div>`;
+ const g=groupById(s.grupoId);
+ const ts=sessaoTreinos(s);
+ const series=ts.reduce((a,t)=>a+(t.sets?.length||0),0);
+ const vol=sessaoVolume(s);
+ const mus=musculosDaSessao(s);
+ const prs=recordesDaSessao(s);
+ return `<div class="shareCard">
+   <div class="shareBrand"><img src="icon-192.png" alt=""><b>GYM <span>PROGRESS</span></b></div>
+   <div class="shareEyebrow">RESUMO DO TREINO</div>
+   <div class="shareWorkoutName">${g?.letra?g.letra+" · ":""}${g?.nome||"Treino"}</div>
+   <div class="shareMuscles">${mus.length?mus.map(m=>muscleEmoji(m)+" "+m).join("  ·  "):"Músculos não informados"}</div>
+   <div class="shareMonthCount">
+     <div class="big">${diasAtivosNoMesDaSessao(s)}</div>
+     <div class="label">DIAS TREINADOS NO MÊS</div>
+     <div class="sub">musculação + cardio</div>
+   </div>
+
+   <div class="shareMetrics">
+     <div class="shareMetric"><div class="value">${Number(s.duracaoMin)||0} min</div><div class="label">DURAÇÃO</div></div>
+     <div class="shareMetric"><div class="value">${ts.length}</div><div class="label">EXERCÍCIOS</div></div>
+     <div class="shareMetric"><div class="value">${series}</div><div class="label">SÉRIES</div></div>
+     <div class="shareMetric"><div class="value">${vol.toFixed(0)} kg</div><div class="label">VOLUME</div></div>
+   </div>
+
+   <div class="sharePRBox">
+     <div class="sharePRTitle">RECORDES NESTE TREINO · ${prs.length}</div>
+     ${prs.length
+       ? prs.slice(0,7).map(x=>`<div class="sharePRItem">${x}</div>`).join("")
+       : '<div class="sharePRItem">Nenhum recorde novo neste treino.</div>'}
+   </div>
+
+   <div class="shareFooter">Evolua. Acompanhe. Supere.</div>
+ </div>`;
+}
+
+function sessaoSelecionadaNoResumo(){
+ const data=document.getElementById("dataResumo")?.value;
+ const id=document.getElementById("sessaoResumoSelect")?.value;
+ let ss=db.sessoes.filter(s=>(s.data||"").slice(0,10)===data);
+ return ss.find(s=>s.id===id)||ss[0]||null;
+}
+
+function abrirCardTreinoSelecionado(){
+ const s=sessaoSelecionadaNoResumo();
+ if(!s){alert("Não existe treino registrado nessa data.");return}
+ const box=document.getElementById("shareWorkoutModalCard");
+ const modal=document.getElementById("shareWorkoutModal");
+ if(box)box.innerHTML=htmlCardTreino(s);
+ if(modal){
+   modal.classList.remove("hidden");
+   document.body.style.overflow="hidden";
+ }
+}
+
+function fecharCardTreino(ev){
+ if(ev && ev.target && ev.target.id!=="shareWorkoutModal")return;
+ const modal=document.getElementById("shareWorkoutModal");
+ if(modal)modal.classList.add("hidden");
+ document.body.style.overflow="";
+}
+
 function renderHomeRedesign(){
  const today=localDateKey(new Date());
  const start=new Date();start.setDate(start.getDate()-start.getDay());
