@@ -121,47 +121,137 @@ input,select,textarea{background:#f4f7f5;color:#08100d;border:2px solid transpar
 .timerDockRow{display:flex;justify-content:space-between;align-items:center}.timerValuePro{font-size:28px;font-weight:950}.timerButtonsPro{display:flex;gap:5px}.timerButtonsPro button{width:38px;height:34px;padding:0;border-radius:11px}
 @media(max-width:430px){.quickAdjustPro{grid-template-columns:repeat(3,1fr)}}
 
-.shareCard{background:linear-gradient(145deg,#111816,#080d0c);border:1px solid rgba(85,222,192,.22);border-radius:28px;padding:22px 20px;margin-bottom:14px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
-.shareBrand{display:flex;align-items:center;gap:9px;margin-bottom:18px}.shareBrand img{width:34px;height:34px;border-radius:10px}.shareBrand b{font-size:13px;letter-spacing:.9px}.shareBrand b span{color:var(--mint)}
-.shareEyebrow{font-size:10px;letter-spacing:1.3px;color:var(--mint);font-weight:900}.shareWorkoutName{font-size:29px;font-weight:950;margin:5px 0 4px}.shareMuscles{color:#c8d2ce;font-size:12px;line-height:1.45}
-.shareMetrics{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:18px}.shareMetric{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);border-radius:17px;padding:12px}.shareMetric .value{font-size:20px;font-weight:950}.shareMetric .label{font-size:10px;color:#95a39d;margin-top:2px}
-.sharePRBox{margin-top:14px;background:#1d1709;border:1px solid #6f5521;border-radius:18px;padding:13px}.sharePRTitle{font-size:11px;color:#f7cf68;font-weight:900}.sharePRItem{font-size:12px;margin-top:6px;color:#fff1bf}.shareFooter{margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.07);font-size:10px;color:#7e8d87}
-
-.shareOpenButton{background:linear-gradient(135deg,#4dd8b7,#23a98e);color:#03110d;font-weight:950;border-radius:15px}
-.shareModal{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.86);backdrop-filter:blur(10px);overflow-y:auto;padding:18px 12px 34px}
-.shareModalInner{width:min(560px,100%);margin:22px auto}
-.shareModalTop{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding:0 4px}
-.shareModalTitle{font-size:20px;font-weight:950}
-.shareCloseButton{width:42px;height:42px;border-radius:50%;font-size:27px;padding:0;background:#252b29;color:white;box-shadow:none}
-.shareModal .shareCard{margin:0;min-height:620px;display:flex;flex-direction:column;justify-content:center;padding:28px 24px;border-radius:30px}
-.shareModal .shareBrand{margin-bottom:28px}
-.shareModal .shareWorkoutName{font-size:34px}
-.shareModal .shareMuscles{font-size:14px;margin-top:6px}
-.shareModal .shareMetrics{margin-top:25px;gap:11px}
-.shareModal .shareMetric{padding:15px}
-.shareModal .shareMetric .value{font-size:24px}
-.shareModal .shareMetric .label{font-size:11px}
-.shareModal .sharePRBox{margin-top:20px;padding:16px}
-.shareModal .sharePRItem{font-size:13px}
-@media(max-width:430px){
- .shareModal{padding:8px 7px 28px}
- .shareModalInner{margin:8px auto}
- .shareModal .shareCard{min-height:570px;padding:24px 18px}
- .shareModal .shareWorkoutName{font-size:29px}
+.shareCard{
+  width:min(620px,100%);
+  margin:0 auto;
+  background:
+    radial-gradient(circle at 50% 0%,rgba(55,210,177,.08),transparent 26%),
+    linear-gradient(145deg,#101716,#070b0a);
+  border:1px solid #35413d;
+  border-radius:28px;
+  padding:22px;
+  box-shadow:0 24px 55px rgba(0,0,0,.42);
 }
-
+.shareTopGrid{
+  display:grid;
+  grid-template-columns:1fr .9fr 1.15fr;
+  gap:14px;
+  align-items:center;
+  padding-bottom:18px;
+  border-bottom:1px solid rgba(255,255,255,.12);
+}
+.shareTopLabel{font-size:10px;color:#aab4b0;letter-spacing:.7px}
+.shareTopValue{font-size:23px;font-weight:950;color:#55dec0;margin-top:4px;line-height:1.1}
+.shareLogoCenter{text-align:center}
+.shareLogoCenter img{width:74px;height:74px;border-radius:16px;display:block;margin:0 auto 6px}
+.shareLogoCenter b{font-size:16px;line-height:1}
+.shareLogoCenter b span{display:block;color:#55dec0;font-size:13px;margin-top:2px}
+.shareMuscleText{font-size:18px;font-weight:900;color:#55dec0;line-height:1.35;margin-top:5px}
 .shareMonthCount{
-  margin:22px 0 4px;text-align:center;padding:18px 10px 16px;
-  border-top:1px solid rgba(255,255,255,.07);
-  border-bottom:1px solid rgba(255,255,255,.07)
+  text-align:center;
+  padding:26px 8px 22px;
+  border-bottom:1px solid rgba(255,255,255,.12);
+}
+.shareMonthCount .title{
+  font-size:15px;
+  font-weight:950;
+  letter-spacing:.9px;
+  color:#f4f8f6;
 }
 .shareMonthCount .big{
-  font-size:72px;line-height:.9;font-weight:1000;letter-spacing:-3px;
-  color:#55dec0;text-shadow:0 0 28px rgba(85,222,192,.18)
+  font-size:124px;
+  line-height:.88;
+  font-weight:1000;
+  letter-spacing:-7px;
+  color:#55dec0;
+  margin:15px 0 8px;
+  text-shadow:0 0 34px rgba(85,222,192,.14);
 }
-.shareMonthCount .label{margin-top:10px;font-size:12px;font-weight:900;letter-spacing:1.1px;color:#f4f8f6}
-.shareMonthCount .sub{margin-top:4px;font-size:10px;color:#8d9b95}
-@media(max-width:430px){.shareMonthCount .big{font-size:64px}}
+.shareMonthCount .sub{
+  font-size:11px;
+  color:#a7b0ac;
+}
+.shareActivityLegend{
+  display:flex;
+  justify-content:center;
+  gap:18px;
+  flex-wrap:wrap;
+  margin-top:14px;
+  font-size:10px;
+  color:#d5ddda;
+  font-weight:800;
+}
+.shareActivityLegend span{display:flex;align-items:center;gap:5px}
+.shareMetrics{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:0;
+  margin-top:18px;
+  padding:4px 0 2px;
+}
+.shareMetric{
+  text-align:center;
+  padding:8px 7px;
+  border-right:1px solid rgba(255,255,255,.12);
+}
+.shareMetric:last-child{border-right:0}
+.shareMetricIcon{font-size:21px;color:#55dec0;margin-bottom:4px}
+.shareMetric .label{font-size:9px;color:#a5afab;letter-spacing:.6px}
+.shareMetric .value{font-size:25px;font-weight:950;color:#fff;margin-top:4px}
+.shareMetric .unit{font-size:10px;color:#a5afab}
+.sharePRBox{
+  margin-top:18px;
+  border:1px solid #303b37;
+  border-radius:16px;
+  padding:13px;
+  background:#0b100f;
+}
+.sharePRTitle{
+  font-size:12px;
+  color:#55dec0;
+  font-weight:950;
+  margin-bottom:9px;
+}
+.sharePRGrid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+.sharePRItem{
+  font-size:11px;
+  line-height:1.3;
+  color:#e7eeeb;
+  padding-right:8px;
+  border-right:1px solid rgba(255,255,255,.09);
+}
+.sharePRItem:last-child{border-right:0}
+.sharePRGain{display:block;color:#55dec0;font-weight:950;margin-top:3px}
+.shareFooter{display:none}
+@media(max-width:430px){
+  .shareCard{padding:16px;border-radius:22px}
+  .shareTopGrid{grid-template-columns:1fr .75fr 1.1fr;gap:8px}
+  .shareTopValue{font-size:18px}
+  .shareLogoCenter img{width:58px;height:58px}
+  .shareLogoCenter b{font-size:13px}
+  .shareLogoCenter b span{font-size:11px}
+  .shareMuscleText{font-size:14px}
+  .shareMonthCount .title{font-size:12px}
+  .shareMonthCount .big{font-size:105px}
+  .shareMonthCount .sub{font-size:9px}
+  .shareActivityLegend{gap:11px;font-size:9px}
+  .shareMetrics{grid-template-columns:repeat(4,1fr)}
+  .shareMetric .value{font-size:20px}
+  .shareMetric .label{font-size:8px}
+  .sharePRGrid{grid-template-columns:1fr 1fr 1fr}
+  .sharePRItem{font-size:10px}
+}
+
+.shareOpenButton{background:linear-gradient(135deg,#4dd8b7,#23a98e);color:#03110d;font-weight:950;border-radius:15px}
+.shareModal{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.88);backdrop-filter:blur(10px);overflow-y:auto;padding:14px 10px 28px}
+.shareModalInner{width:min(650px,100%);margin:12px auto}
+.shareModalTop{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.shareModalTitle{font-size:20px;font-weight:950}
+.shareCloseButton{width:42px;height:42px;border-radius:50%;font-size:27px;padding:0;background:#252b29;color:white;box-shadow:none}
 </style>
 </head>
 <body>
@@ -787,59 +877,175 @@ function musculosDaSessao(s){
 }
 
 
-function diasAtivosNoMesDaSessao(s){
- if(!s)return 0;
- const d=new Date(s.data),ano=d.getFullYear(),mes=d.getMonth();
+function diasAtivosMesAtual(){
+ const agora=new Date();
+ const ano=agora.getFullYear();
+ const mes=agora.getMonth()+1;
+ const prefix=`${ano}-${String(mes).padStart(2,"0")}-`;
  const dias=new Set();
- db.sessoes.forEach(x=>{
-   const dx=new Date(x.data);
-   if(dx.getFullYear()===ano && dx.getMonth()===mes) dias.add(localDateKey(dx));
+
+ const normalizaData=(valor)=>{
+   if(!valor)return null;
+   const texto=String(valor);
+
+   // Datas já no formato YYYY-MM-DD.
+   const m=texto.match(/^(\d{4})-(\d{2})-(\d{2})/);
+   if(m)return `${m[1]}-${m[2]}-${m[3]}`;
+
+   // Datas ISO completas.
+   const d=new Date(valor);
+   if(!Number.isNaN(d.getTime()))return localDateKey(d);
+
+   return null;
+ };
+
+ const add=(valor)=>{
+   const key=normalizaData(valor);
+   if(key && key.startsWith(prefix))dias.add(key);
+ };
+
+ // Sessões reais.
+ (db.sessoes||[]).forEach(s=>{
+   if(s?.data)add(s.data);
  });
+
+ // Registros de exercícios antigos/órfãos.
+ (db.treinos||[]).forEach(t=>{
+   if(t?.data)add(t.data);
+ });
+
+ // Marcações manuais do calendário.
  (db.marcacoes||[]).forEach(m=>{
-   if(!m || !m.data)return;
-   const parts=m.data.split("-").map(Number);
-   if(parts[0]===ano && (parts[1]-1)===mes && (m.tipo==="treino" || m.tipo==="cardio")) dias.add(m.data);
+   if(!m?.data)return;
+
+   const tipo=String(m.tipo||"")
+     .trim()
+     .toLowerCase()
+     .normalize("NFD")
+     .replace(/[\u0300-\u036f]/g,"");
+
+   const ehTreino =
+     tipo==="treino" ||
+     tipo==="training" ||
+     tipo==="workout";
+
+   const ehCardio =
+     tipo==="cardio" ||
+     tipo==="card" ||
+     tipo==="ca" ||
+     tipo.startsWith("cardio") ||
+     tipo.includes("cardio");
+
+   if(ehTreino || ehCardio)add(m.data);
  });
+
  return dias.size;
 }
 
+
+function diagnosticoDiasAtivosMesAtual(){
+ const agora=new Date();
+ const ano=agora.getFullYear(),mes=agora.getMonth()+1;
+ const prefix=`${ano}-${String(mes).padStart(2,"0")}-`;
+ const musculacao=new Set(),cardio=new Set(),manualTreino=new Set();
+
+ const key=(v)=>{
+   if(!v)return null;
+   const m=String(v).match(/^(\d{4})-(\d{2})-(\d{2})/);
+   if(m)return `${m[1]}-${m[2]}-${m[3]}`;
+   const d=new Date(v);
+   return Number.isNaN(d.getTime())?null:localDateKey(d);
+ };
+
+ (db.sessoes||[]).forEach(s=>{const k=key(s?.data);if(k?.startsWith(prefix))musculacao.add(k)});
+ (db.treinos||[]).forEach(t=>{const k=key(t?.data);if(k?.startsWith(prefix))musculacao.add(k)});
+ (db.marcacoes||[]).forEach(m=>{
+   const k=key(m?.data); if(!k?.startsWith(prefix))return;
+   const tipo=String(m?.tipo||"").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+   if(tipo==="treino")manualTreino.add(k);
+   if(tipo==="cardio"||tipo==="card"||tipo==="ca"||tipo.includes("cardio"))cardio.add(k);
+ });
+ return {musculacao:[...musculacao],cardio:[...cardio],manualTreino:[...manualTreino]};
+}
+
 function htmlCardTreino(s){
- if(!s)return `<div class="shareCard"><div class="shareEyebrow">GYM PROGRESS</div><div class="shareWorkoutName">Nenhum treino selecionado</div><div class="shareMuscles">Escolha uma sessão na aba Análises.</div></div>`;
+ if(!s)return `<div class="shareCard"><div class="shareMonthCount"><div class="title">DIAS TREINADOS NO MÊS</div><div class="big">${diasAtivosMesAtual()}</div><div class="sub">MUSCULAÇÃO · CARDIO · TREINOS MARCADOS</div></div></div>`;
+
  const g=groupById(s.grupoId);
  const ts=sessaoTreinos(s);
  const series=ts.reduce((a,t)=>a+(t.sets?.length||0),0);
  const vol=sessaoVolume(s);
  const mus=musculosDaSessao(s);
  const prs=recordesDaSessao(s);
+ const dur=Number(s.duracaoMin)||0;
+
+ // Compacta recordes para o layout de 3 colunas.
+ const prShort=prs.slice(0,3).map(x=>{
+   const clean=x.replace(/^[🏆⚡📦]\s*/,"");
+   const parts=clean.split("—").map(v=>v.trim());
+   return `<div class="sharePRItem">${parts[0]||clean}${parts[1]?`<span class="sharePRGain">${parts[1]}</span>`:""}</div>`;
+ }).join("");
+
  return `<div class="shareCard">
-   <div class="shareBrand"><img src="icon-192.png" alt=""><b>GYM <span>PROGRESS</span></b></div>
-   <div class="shareEyebrow">RESUMO DO TREINO</div>
-   <div class="shareWorkoutName">${g?.letra?g.letra+" · ":""}${g?.nome||"Treino"}</div>
-   <div class="shareMuscles">${mus.length?mus.map(m=>muscleEmoji(m)+" "+m).join("  ·  "):"Músculos não informados"}</div>
+   <div class="shareTopGrid">
+     <div>
+       <div class="shareTopLabel">TREINO</div>
+       <div class="shareTopValue">${g?.letra?g.letra+" · ":""}${g?.nome||"Treino"}</div>
+     </div>
+
+     <div class="shareLogoCenter">
+       <img src="icon-192.png" alt="">
+       <b>GYM <span>PROGRESS</span></b>
+     </div>
+
+     <div>
+       <div class="shareTopLabel">MÚSCULOS TREINADOS</div>
+       <div class="shareMuscleText">${mus.length?mus.join(", "):"Não informados"}</div>
+     </div>
+   </div>
+
    <div class="shareMonthCount">
-     <div class="big">${diasAtivosNoMesDaSessao(s)}</div>
-     <div class="label">DIAS TREINADOS NO MÊS</div>
-     <div class="sub">musculação + cardio</div>
+     <div class="title">DIAS TREINADOS NO MÊS</div>
+     <div class="big">${diasAtivosMesAtual()}</div>
+     <div class="sub">contando musculação, cardio e treinos marcados</div>
+     <div class="shareActivityLegend">
+       <span>🏋 MUSCULAÇÃO</span>
+       <span>🏃 CARDIO</span>
+       <span>✓ TREINO MARCADO</span>
+     </div>
    </div>
 
    <div class="shareMetrics">
-     <div class="shareMetric"><div class="value">${Number(s.duracaoMin)||0} min</div><div class="label">DURAÇÃO</div></div>
-     <div class="shareMetric"><div class="value">${ts.length}</div><div class="label">EXERCÍCIOS</div></div>
-     <div class="shareMetric"><div class="value">${series}</div><div class="label">SÉRIES</div></div>
-     <div class="shareMetric"><div class="value">${vol.toFixed(0)} kg</div><div class="label">VOLUME</div></div>
+     <div class="shareMetric">
+       <div class="shareMetricIcon">⏱</div>
+       <div class="label">DURAÇÃO</div>
+       <div class="value">${dur}</div>
+       <div class="unit">min</div>
+     </div>
+     <div class="shareMetric">
+       <div class="shareMetricIcon">🏋</div>
+       <div class="label">EXERCÍCIOS</div>
+       <div class="value">${ts.length}</div>
+     </div>
+     <div class="shareMetric">
+       <div class="shareMetricIcon">▰</div>
+       <div class="label">SÉRIES</div>
+       <div class="value">${series}</div>
+     </div>
+     <div class="shareMetric">
+       <div class="shareMetricIcon">◇</div>
+       <div class="label">VOLUME</div>
+       <div class="value">${vol.toFixed(0)}</div>
+       <div class="unit">kg</div>
+     </div>
    </div>
 
    <div class="sharePRBox">
-     <div class="sharePRTitle">RECORDES NESTE TREINO · ${prs.length}</div>
-     ${prs.length
-       ? prs.slice(0,7).map(x=>`<div class="sharePRItem">${x}</div>`).join("")
-       : '<div class="sharePRItem">Nenhum recorde novo neste treino.</div>'}
+     <div class="sharePRTitle">🏆 RECORDES BATIDOS · ${prs.length}</div>
+     <div class="sharePRGrid">${prShort || '<div class="sharePRItem" style="grid-column:1/-1;border:0">Nenhum recorde novo neste treino.</div>'}</div>
    </div>
-
-   <div class="shareFooter">Evolua. Acompanhe. Supere.</div>
  </div>`;
 }
-
 function sessaoSelecionadaNoResumo(){
  const data=document.getElementById("dataResumo")?.value;
  const id=document.getElementById("sessaoResumoSelect")?.value;
