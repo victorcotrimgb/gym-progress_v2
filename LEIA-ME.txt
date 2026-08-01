@@ -1,8 +1,1 @@
-GYM PROGRESS V39
-
-Correção da contagem mensal:
-- Marcações de cardio agora entram mesmo se estiverem salvas como cardio, Card, Ca ou variações antigas.
-- Tipos são normalizados sem diferenciar maiúsculas/minúsculas ou acentos.
-- Datas em formato simples ou ISO são reconhecidas.
-- Continua sem duplicar um mesmo dia.
-- Musculação, cardio e treino manual entram na mesma contagem de dias ativos.
+V41: visão semanal em cartões horizontais no estilo BodyMetrics, com status, rolagem e abertura do resumo ao tocar.

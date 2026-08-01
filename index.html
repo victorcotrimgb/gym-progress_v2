@@ -252,6 +252,41 @@ input,select,textarea{background:#f4f7f5;color:#08100d;border:2px solid transpar
 .shareModalTop{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .shareModalTitle{font-size:20px;font-weight:950}
 .shareCloseButton{width:42px;height:42px;border-radius:50%;font-size:27px;padding:0;background:#252b29;color:white;box-shadow:none}
+
+.selectedSessionInfo{margin:10px 0 12px;padding:11px 13px;border-radius:15px;background:#102019;border:1px solid rgba(85,222,192,.24);color:#dff9f1;font-size:12px}
+
+.weekOverviewCard{background:linear-gradient(145deg,#141a18,#0c1110);border:1px solid rgba(255,255,255,.07);border-radius:24px;padding:16px 14px 14px;margin-bottom:18px;box-shadow:0 16px 38px rgba(0,0,0,.24)}
+.weekOverviewHeader{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:13px}
+.weekOverviewTitle{font-size:19px;font-weight:950}
+.weekOverviewSubtitle{font-size:11px;color:var(--muted);margin-top:3px}
+.weekOverviewActions{display:flex;align-items:center;gap:8px}
+.weekCompletionBadge{padding:7px 10px;border-radius:999px;background:#202826;border:1px solid #313b38;color:#d8e0dc;font-size:10px;font-weight:900;white-space:nowrap}
+.homeWeekCarousel{display:flex;gap:9px;overflow-x:auto;padding:2px 2px 10px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.homeWeekCarousel::-webkit-scrollbar{height:5px}
+.homeWeekCarousel::-webkit-scrollbar-thumb{background:#33403b;border-radius:999px}
+.weekDayCard{min-width:92px;scroll-snap-align:center;background:#0d1211;border:1px solid #28312e;border-radius:20px;padding:12px 9px 11px;text-align:center;cursor:pointer;transition:.15s;position:relative}
+.weekDayCard:active{transform:scale(.96)}
+.weekDayCard.selected{border-color:#7e9cff;box-shadow:0 0 0 1px rgba(126,156,255,.35),0 9px 25px rgba(74,94,190,.17);background:linear-gradient(145deg,#111827,#0b1220)}
+.weekDayCard.today:not(.selected){border-color:rgba(85,222,192,.42)}
+.weekDayName{font-size:10px;color:#a5afab;font-weight:800}
+.weekDayNumber{font-size:26px;font-weight:950;margin:5px 0 8px;line-height:1}
+.weekStatusCircle{width:39px;height:39px;margin:0 auto 7px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid #36423e;color:#7d8984;font-size:17px;font-weight:950}
+.weekDayCard.train .weekStatusCircle{border-color:#51d9b4;color:#51d9b4;background:rgba(81,217,180,.08)}
+.weekDayCard.cardio .weekStatusCircle{border-color:#f59e0b;color:#f59e0b;background:rgba(245,158,11,.08)}
+.weekDayCard.rest .weekStatusCircle{border-color:#38aaf5;color:#38aaf5;background:rgba(56,170,245,.08)}
+.weekDayCard.fail .weekStatusCircle{border-color:#ef4444;color:#ef4444;background:rgba(239,68,68,.08)}
+.weekDayCard.empty .weekStatusCircle{border-color:#3a4541;color:#596560}
+.weekStatusText{font-size:9px;color:#9eaaa5;min-height:22px;line-height:1.15;display:flex;justify-content:center;align-items:center}
+.weekDayCard.train .weekStatusText{color:#7fe6c8}
+.weekDayCard.cardio .weekStatusText{color:#f8bd59}
+.weekDayCard.rest .weekStatusText{color:#75c8fa}
+.weekDayCard.fail .weekStatusText{color:#fa8585}
+.weekTodayTag{position:absolute;top:-7px;left:50%;transform:translateX(-50%);background:#45c8a9;color:#04110d;font-size:8px;font-weight:950;border-radius:999px;padding:3px 7px}
+.weekLegend{display:flex;gap:10px;flex-wrap:wrap;padding:3px 3px 0;color:#87938e;font-size:9px}
+.weekLegend span{display:flex;align-items:center;gap:4px}
+.weekLegendDot{width:7px;height:7px;border-radius:50%;display:inline-block}
+.weekLegendDot.train{background:#51d9b4}.weekLegendDot.cardio{background:#f59e0b}.weekLegendDot.rest{background:#38aaf5}.weekLegendDot.fail{background:#ef4444}.weekLegendDot.empty{background:#4a5551}
+@media(max-width:430px){.weekDayCard{min-width:84px;padding:11px 7px 10px}.weekDayNumber{font-size:23px}.weekOverviewHeader{align-items:center}.weekCompletionBadge{padding:6px 8px}}
 </style>
 </head>
 <body>
@@ -264,9 +299,25 @@ input,select,textarea{background:#f4f7f5;color:#08100d;border:2px solid transpar
     </header>
 <main>
 <section id="view-resumo">
-  <div class="weekStripCard">
-    <div class="weekStripHeader"><b>Esta semana</b><button class="textButton" onclick="scrollToCalendar()">Ver mês</button></div>
-    <div id="homeWeekStrip" class="homeWeekStrip"></div>
+  <div class="weekOverviewCard">
+    <div class="weekOverviewHeader">
+      <div>
+        <div class="weekOverviewTitle">Visão semanal</div>
+        <div id="weekRangeLabel" class="weekOverviewSubtitle">Treinos e atividades</div>
+      </div>
+      <div class="weekOverviewActions">
+        <span id="weekCompletionBadge" class="weekCompletionBadge">0/7 dias</span>
+        <button class="textButton" onclick="scrollToCalendar()">Ver mês</button>
+      </div>
+    </div>
+    <div id="homeWeekStrip" class="homeWeekCarousel"></div>
+    <div class="weekLegend">
+      <span><i class="weekLegendDot train"></i>Treino</span>
+      <span><i class="weekLegendDot cardio"></i>Cardio</span>
+      <span><i class="weekLegendDot rest"></i>Descanso</span>
+      <span><i class="weekLegendDot fail"></i>Falha</span>
+      <span><i class="weekLegendDot empty"></i>Sem registro</span>
+    </div>
   </div>
 
   <div class="sectionHeading"><div><span class="eyebrow">RESUMO DE HOJE</span><h2 id="homeGreeting">Seu progresso</h2></div><button class="textButton" onclick="showTab('sessoes')">Ver detalhes</button></div>
@@ -396,7 +447,7 @@ input,select,textarea{background:#f4f7f5;color:#08100d;border:2px solid transpar
     <button class="shareOpenButton" onclick="abrirCardTreinoSelecionado()">▣ Ver card do treino</button>
   </div>
   <div class="swipeHint">Deslize lateralmente sobre o resumo para mudar de dia.</div>
-  <div id="resumoDataBox"></div>
+  <div id="sessaoSelecionadaInfo" class="selectedSessionInfo"></div><div id="resumoDataBox"></div>
 </section>
 
 
@@ -1049,10 +1100,11 @@ function htmlCardTreino(s){
 function sessaoSelecionadaNoResumo(){
  const data=document.getElementById("dataResumo")?.value;
  const id=document.getElementById("sessaoResumoSelect")?.value;
- let ss=db.sessoes.filter(s=>(s.data||"").slice(0,10)===data);
- return ss.find(s=>s.id===id)||ss[0]||null;
+ const ss=(db.sessoes||[])
+   .filter(s=>dataLocalRegistro(s.data)===data)
+   .sort((a,b)=>new Date(a.data)-new Date(b.data));
+ return ss.find(s=>s.id===id)||ss[ss.length-1]||null;
 }
-
 function abrirCardTreinoSelecionado(){
  const s=sessaoSelecionadaNoResumo();
  if(!s){alert("Não existe treino registrado nessa data.");return}
@@ -1072,6 +1124,11 @@ function fecharCardTreino(ev){
  document.body.style.overflow="";
 }
 
+function selecionarDiaSemana(data,elemento){
+ document.querySelectorAll(".weekDayCard").forEach(el=>el.classList.remove("selected"));
+ if(elemento)elemento.classList.add("selected");
+ abrirResumoDia(data);
+}
 function renderHomeRedesign(){
  const today=localDateKey(new Date());
  const start=new Date();start.setDate(start.getDate()-start.getDay());
@@ -1079,11 +1136,40 @@ function renderHomeRedesign(){
  db.sessoes.forEach(s=>byDay[(s.data||"").slice(0,10)]={tipo:"treino",grupoId:s.grupoId});
  db.marcacoes.forEach(m=>byDay[m.data]={tipo:m.tipo,grupoId:m.grupoId});
  const names=["DOM","SEG","TER","QUA","QUI","SEX","SÁB"];
- const homeWeek=document.getElementById("homeWeekStrip");if(homeWeek)homeWeek.innerHTML=Array.from({length:7},(_,i)=>{
-   let d=new Date(start);d.setDate(start.getDate()+i);let key=localDateKey(d),o=byDay[key]||{};
-   let cls=key===today?"today":o.tipo==="treino"?"hasTrain":o.tipo==="falha"?"hasFail":o.tipo==="cardio"?"hasCardio":"";
-   return `<div class="weekDay ${cls}" onclick="abrirResumoDia('${key}')" role="button" aria-label="Abrir resumo de ${d.getDate()}/${d.getMonth()+1}"><div class="wd">${names[i]}</div><div class="num">${d.getDate()}</div><div class="statusDot"></div></div>`;
- }).join("");
+ const weekDays=Array.from({length:7},(_,i)=>{
+   const d=new Date(start);d.setDate(start.getDate()+i);
+   const key=localDateKey(d);
+   const sessoesDia=(db.sessoes||[]).filter(s=>dataLocalRegistro(s.data)===key);
+   const marcacao=(db.marcacoes||[]).find(m=>m.data===key);
+   const planejamento=(db.planejamentos||[]).find(p=>p.data===key);
+   let tipo="empty",icone="○",texto="Sem registro";
+   if(sessoesDia.length){
+     tipo="train";icone="✓";
+     const grupos=[...new Set(sessoesDia.map(s=>{const g=groupById(s.grupoId);return g?.letra||g?.nome||"Treino";}))];
+     texto=grupos.join(" + ");
+   }else if(marcacao){
+     const t=String(marcacao.tipo||"").toLowerCase();
+     if(t==="cardio"||t==="card"||t==="ca"){tipo="cardio";icone="⌁";texto="Cardio";}
+     else if(t==="descanso"){tipo="rest";icone="—";texto="Descanso";}
+     else if(t==="falha"){tipo="fail";icone="×";texto="Falha";}
+     else if(t==="treino"){tipo="train";icone="✓";const g=groupById(marcacao.grupoId);texto=g?.letra||"Treino";}
+   }else if(planejamento){
+     const t=String(planejamento.tipo||"").toLowerCase();
+     if(t.includes("cardio")){icone="◌";texto="Cardio planejado";}
+     else if(t.includes("descanso")){icone="◌";texto="Descanso planejado";}
+     else if(t.includes("treino")){icone="◌";const g=groupById(planejamento.grupoId);texto=(g?.letra||"Treino")+" planejado";}
+   }
+   return {d,key,tipo,icone,texto,isToday:key===today};
+ });
+ const completed=weekDays.filter(x=>["train","cardio","rest"].includes(x.tipo)).length;
+ const badge=document.getElementById("weekCompletionBadge");if(badge)badge.textContent=`${completed}/7 dias`;
+ const first=weekDays[0].d,last=weekDays[6].d;
+ const range=document.getElementById("weekRangeLabel");if(range)range.textContent=`${first.getDate()} ${first.toLocaleDateString("pt-BR",{month:"short"}).replace(".","")} – ${last.getDate()} ${last.toLocaleDateString("pt-BR",{month:"short"}).replace(".","")}`;
+ const homeWeek=document.getElementById("homeWeekStrip");
+ if(homeWeek){
+   homeWeek.innerHTML=weekDays.map((x,i)=>`<div class="weekDayCard ${x.tipo} ${x.isToday?"today selected":""}" onclick="selecionarDiaSemana('${x.key}',this)" role="button">${x.isToday?'<div class="weekTodayTag">HOJE</div>':""}<div class="weekDayName">${names[i]}</div><div class="weekDayNumber">${x.d.getDate()}</div><div class="weekStatusCircle">${x.icone}</div><div class="weekStatusText">${x.texto}</div></div>`).join("");
+   setTimeout(()=>homeWeek.querySelector(".today")?.scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"}),30);
+ }
 
  const todaySessions=db.sessoes.filter(s=>{const d=new Date(s.data);return localDateKey(d)===today||(s.data||"").slice(0,10)===today}).sort((a,b)=>new Date(b.fim||b.data)-new Date(a.fim||a.data));
  const planned=db.planejamentos.find(p=>p.data===today);
@@ -1377,8 +1463,18 @@ function scoreLabel(n){
 function scoreBar(label,value){
  return `<div style="margin-top:6px"><div class="row" style="justify-content:space-between"><span class="muted">${label}</span><b>${value}%</b></div><div class="scoreBar"><div class="scoreFill" style="width:${value}%"></div></div></div>`;
 }
+
+function dataLocalRegistro(valor){
+ if(!valor)return "";
+ const texto=String(valor);
+ // Plain calendar dates must remain untouched.
+ if(/^\d{4}-\d{2}-\d{2}$/.test(texto))return texto;
+ const d=new Date(valor);
+ return Number.isNaN(d.getTime())?texto.slice(0,10):localDateKey(d);
+}
+
 function datasComSessao(){
- return [...new Set(db.sessoes.map(s=>s.data.slice(0,10)))].sort();
+ return [...new Set((db.sessoes||[]).map(s=>dataLocalRegistro(s.data)).filter(Boolean))].sort();
 }
 function mudarDiaResumo(delta){
  let input=document.getElementById("dataResumo");if(!input)return;
@@ -1393,11 +1489,11 @@ function mudarDiaResumo(delta){
 }
 function abrirResumoDia(data){
  const input=document.getElementById("dataResumo");
- if(input)input.value=data;
+ if(input)input.value=dataLocalRegistro(data);
  showTab("sessoes");
  setTimeout(()=>{
    const current=document.getElementById("dataResumo");
-   if(current)current.value=data;
+   if(current)current.value=dataLocalRegistro(data);
    if(typeof renderResumoData==="function")renderResumoData();
  },0);
 }
@@ -1415,21 +1511,54 @@ function initResumoSwipe(){
 }
 
 function preencherSelectResumo(){
- let input=document.getElementById("dataResumo"); if(!input)return;
- if(!input.value) input.value=new Date().toISOString().slice(0,10);
- let data=input.value;
- let ss=db.sessoes.filter(s=>s.data.slice(0,10)===data).sort((a,b)=>new Date(a.data)-new Date(b.data));
- let sel=document.getElementById("sessaoResumoSelect");
- sel.innerHTML=ss.map(s=>{let g=groupById(s.grupoId);return `<option value="${s.id}">${g?.letra||""} ${g?.nome||"Treino"} - ${fmtDate(s.data)}</option>`}).join("");
+ const input=document.getElementById("dataResumo");
+ const sel=document.getElementById("sessaoResumoSelect");
+ if(!input||!sel)return [];
+
+ if(!input.value)input.value=localDateKey(new Date());
+ const data=input.value;
+ const selecionadaAntes=sel.value;
+
+ const ss=(db.sessoes||[])
+   .filter(s=>dataLocalRegistro(s.data)===data)
+   .sort((a,b)=>new Date(a.data)-new Date(b.data));
+
+ sel.innerHTML=ss.map((s,i)=>{
+   const g=groupById(s.grupoId);
+   const hora=new Date(s.data);
+   const horaTxt=Number.isNaN(hora.getTime())?"":hora.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
+   const exercicios=sessaoTreinos(s).length;
+   return `<option value="${s.id}">${g?.letra||""} · ${g?.nome||"Treino"}${horaTxt?" — "+horaTxt:""} · ${exercicios} exercício(s)</option>`;
+ }).join("");
+
+ // Preserve the user's chosen session when the selector is rebuilt.
+ if(selecionadaAntes && ss.some(s=>s.id===selecionadaAntes)){
+   sel.value=selecionadaAntes;
+ }else if(ss.length){
+   // Default to the most recent session of the selected day.
+   sel.value=ss[ss.length-1].id;
+ }
+
+ return ss;
 }
 function renderResumoData(){
- preencherSelectResumo();
- let input=document.getElementById("dataResumo"),sel=document.getElementById("sessaoResumoSelect"),box=document.getElementById("resumoDataBox");
+ const ss=preencherSelectResumo();
+ const input=document.getElementById("dataResumo");
+ const sel=document.getElementById("sessaoResumoSelect");
+ const box=document.getElementById("resumoDataBox");
  if(!input||!sel||!box)return;
- let data=input.value;
- let ss=db.sessoes.filter(s=>s.data.slice(0,10)===data).sort((a,b)=>new Date(a.data)-new Date(b.data));
- if(!ss.length){box.innerHTML='<div class="card empty">Nenhuma sessão nesta data.</div>';initResumoSwipe();return}
- let s=ss.find(x=>x.id===sel.value)||ss[0];if(sel.value!==s.id)sel.value=s.id;
+ if(!ss.length){
+   const info=document.getElementById('sessaoSelecionadaInfo');if(info)info.innerHTML='Nenhum treino realizado nesta data.';box.innerHTML='<div class="card empty">Nenhuma sessão realizada nesta data.</div>';
+   initResumoSwipe();
+   return;
+ }
+ const s=ss.find(x=>x.id===sel.value)||ss[ss.length-1];
+ if(sel.value!==s.id)sel.value=s.id;
+ const info=document.getElementById("sessaoSelecionadaInfo");
+ if(info){
+   const grupo=groupById(s.grupoId);
+   info.innerHTML=`Sessão selecionada: <b>${grupo?.letra||""} · ${grupo?.nome||"Treino"}</b> · ${sessaoTreinos(s).length} exercício(s) · ${Number(s.duracaoMin)||0} min`;
+ }
  let g=groupById(s.grupoId),ts=sessaoTreinos(s);
  let aval=ts.map(t=>({t,a:avaliarExercicioFaixa(t),ex:exerciseById(t.exercicioId)}));
  let porMusculo={};
