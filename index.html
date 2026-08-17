@@ -287,6 +287,90 @@ input,select,textarea{background:#f4f7f5;color:#08100d;border:2px solid transpar
 .weekLegendDot{width:7px;height:7px;border-radius:50%;display:inline-block}
 .weekLegendDot.train{background:#51d9b4}.weekLegendDot.cardio{background:#f59e0b}.weekLegendDot.rest{background:#38aaf5}.weekLegendDot.fail{background:#ef4444}.weekLegendDot.empty{background:#4a5551}
 @media(max-width:430px){.weekDayCard{min-width:84px;padding:11px 7px 10px}.weekDayNumber{font-size:23px}.weekOverviewHeader{align-items:center}.weekCompletionBadge{padding:6px 8px}}
+
+.monthlyIntelHeader{display:flex;justify-content:space-between;align-items:end;margin:26px 3px 10px}
+.monthlyIntelHeader h2{font-size:22px;margin:2px 0 0}
+.monthlyIntelControls{display:grid;grid-template-columns:42px 1fr 42px;gap:8px;align-items:center;margin-bottom:12px}
+.monthlyIntelControls input{margin:0;text-align:center;font-weight:900}
+.monthlyHero{
+  background:
+    radial-gradient(circle at 82% 12%,rgba(85,222,192,.13),transparent 28%),
+    linear-gradient(145deg,#15201c,#0b100f);
+  border:1px solid rgba(85,222,192,.22);
+  border-radius:25px;
+  padding:18px;
+  margin-bottom:12px
+}
+.monthlyHeroTop{display:flex;justify-content:space-between;gap:14px;align-items:center}
+.monthlyHeroTitle{font-size:12px;color:#a5b0ab}
+.monthlyHeroScore{font-size:42px;line-height:1;font-weight:1000;color:#55dec0;margin-top:5px}
+.monthlyHeroLabel{font-size:16px;font-weight:900;margin-top:4px}
+.monthlyHeroRing{
+  width:105px;height:105px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;position:relative;
+  background:conic-gradient(#55dec0 var(--angle),#27312d 0)
+}
+.monthlyHeroRing:after{content:"";position:absolute;inset:10px;border-radius:50%;background:#101614}
+.monthlyHeroRing span{position:relative;z-index:1;text-align:center;font-size:11px;color:#aeb9b4}
+.monthlyHeroRing b{display:block;color:#fff;font-size:22px}
+.monthlyMetricGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:15px}
+.monthlyMetric{background:#101614;border:1px solid #27312d;border-radius:16px;padding:12px}
+.monthlyMetric .v{font-size:20px;font-weight:950}
+.monthlyMetric .k{font-size:10px;color:#94a19b;margin-top:3px}
+.monthlyMetric .delta{font-size:10px;margin-top:5px}
+.deltaUp{color:#6de084}.deltaDown{color:#ff7f7f}.deltaFlat{color:#9aa6a1}
+.intelCard{background:#111715;border:1px solid #28312e;border-radius:22px;padding:16px;margin-bottom:12px}
+.intelCardTitle{font-size:17px;font-weight:950;margin-bottom:12px}
+.intelPoint{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #222b28}
+.intelPoint:last-child{border-bottom:0}
+.intelIcon{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:#202825;flex:none}
+.intelPoint b{font-size:13px}.intelPoint p{margin:3px 0 0;font-size:11px;color:#9ea9a4;line-height:1.4}
+.intelPriority{background:linear-gradient(145deg,#181407,#100d07);border-color:#5d4921}
+.intelPriority .intelIcon{background:#342a12}
+.muscleMonthlyRow{display:grid;grid-template-columns:80px 1fr 52px;gap:9px;align-items:center;margin:12px 0}
+.muscleMonthlyName{font-size:11px}
+.muscleMonthlyBar{height:11px;background:#29312f;border-radius:999px;overflow:hidden}
+.muscleMonthlyFill{height:100%;border-radius:999px;background:linear-gradient(90deg,#32bfa1,#6bd64e)}
+.muscleMonthlyValue{text-align:right;font-size:10px;color:#aeb8b4}
+.groupFrequencyGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.groupFrequencyItem{background:#0d1211;border:1px solid #28312e;border-radius:15px;padding:11px;text-align:center}
+.groupFrequencyItem b{font-size:20px}.groupFrequencyItem span{display:block;font-size:9px;color:#99a49f;margin-top:3px}
+.monthlyEmpty{padding:22px;text-align:center;color:#8e9a95}
+@media(max-width:430px){
+ .monthlyHeroScore{font-size:36px}
+ .monthlyHeroRing{width:92px;height:92px}
+ .groupFrequencyGrid{grid-template-columns:repeat(2,1fr)}
+}
+
+.archiveBadge{display:inline-flex;padding:4px 8px;border-radius:999px;background:#2b3030;color:#aab3b0;font-size:10px;font-weight:900}
+.archiveBtn{background:#29302e!important;color:#d5ddda!important}
+.periodizationCard{background:linear-gradient(145deg,#15180d,#0d1009);border:1px solid #4d5b22;border-radius:20px;padding:15px;margin-bottom:12px}
+.periodizationTitle{font-size:16px;font-weight:950}
+.periodizationMeter{height:10px;background:#2b3224;border-radius:999px;overflow:hidden;margin-top:10px}
+.periodizationFill{height:100%;border-radius:999px;background:linear-gradient(90deg,#8bc34a,#f59e0b)}
+.periodizationAlert{margin-top:10px;font-size:11px;line-height:1.45;color:#d9dfc8}
+.recoveryEditCard{background:#101614;border:1px solid #29332f;border-radius:20px;padding:15px;margin-top:12px}
+.recoveryEditGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.recoveryEditGrid label{font-size:10px;color:#9ba6a1;font-weight:800}
+.recoveryEditGrid input{margin-top:5px;text-align:center;font-size:17px;font-weight:900}
+.recoveryDashboardGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.recoveryMetricCard{background:#0d1211;border:1px solid #29332f;border-radius:16px;padding:12px}
+.recoveryMetricCard .v{font-size:23px;font-weight:950}
+.recoveryMetricCard .k{font-size:10px;color:#99a49f;margin-top:3px}
+.correlationRow{display:grid;grid-template-columns:95px 1fr 62px;gap:8px;align-items:center;margin:11px 0}
+.correlationBar{height:10px;background:#2b3431;border-radius:999px;overflow:hidden}
+.correlationFill{height:100%;border-radius:999px;background:linear-gradient(90deg,#38bdf8,#55dec0)}
+.bestWorkoutCard{background:linear-gradient(145deg,#171d0f,#0d120b);border:1px solid #52651f;border-radius:20px;padding:14px;margin-top:12px}
+.bestWorkoutBadge{display:inline-flex;padding:4px 8px;border-radius:999px;background:#27350f;color:#c7f36a;font-size:10px;font-weight:900}
+.hypertrophyBadge{display:inline-flex;padding:4px 8px;border-radius:999px;font-size:10px;font-weight:900}
+.hypertrophyGood{background:#123922;color:#7ce994}
+.hypertrophyMid{background:#3b2b08;color:#f2c14e}
+.hypertrophyLow{background:#3b1616;color:#ff9a9a}
+.progressHistoryCard{background:#0d1211;border:1px solid #28312e;border-radius:18px;padding:13px;margin-top:10px}
+.progressHistoryBar{height:9px;background:#28312e;border-radius:999px;overflow:hidden;margin-top:6px}
+.progressHistoryFill{height:100%;border-radius:999px;background:linear-gradient(90deg,#55dec0,#6bd64e)}
+.progressTrend{font-size:11px;color:#9fa9a5;margin-top:5px}
+@media(max-width:430px){.recoveryDashboardGrid,.recoveryEditGrid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -382,7 +466,7 @@ input,select,textarea{background:#f4f7f5;color:#08100d;border:2px solid transpar
     <div class="title" style="margin-top:10px">Recuperação de hoje</div>
     <div class="recoveryGrid">
       <label>Sono<input id="recSono" type="number" min="1" max="10" placeholder="1-10" oninput="salvarRecuperacao()"></label>
-      <label>Energia<input id="recEnergia" type="number" min="1" max="10" placeholder="1-10" oninput="salvarRecuperacao()"></label>
+      <label>Nota pessoal do treino<input id="recNotaTreino" type="number" min="0" max="10" step="1" placeholder="0–10"></label><label>Energia<input id="recEnergia" type="number" min="1" max="10" placeholder="1-10" oninput="salvarRecuperacao()"></label>
       <label>Estresse<input id="recEstresse" type="number" min="1" max="10" placeholder="1-10" oninput="salvarRecuperacao()"></label>
       <label>Dor<input id="recDor" type="number" min="0" max="10" placeholder="0-10" oninput="salvarRecuperacao()"></label>
     </div>
@@ -415,6 +499,12 @@ input,select,textarea{background:#f4f7f5;color:#08100d;border:2px solid transpar
   <div class="card"><div class="title">Novo exercício</div><input id="novoExercicio" placeholder="Ex: Supino reto"><div style="height:8px"></div><input id="novoMusculo" placeholder="Músculos ativados: Peito, Tríceps, Ombro..."><div style="height:8px"></div><select id="grupoExercicio"></select><div style="height:8px"></div><button onclick="addExercicio()">Salvar exercício</button></div>
   <div class="card"><div class="title">Treinos cadastrados</div><div id="listaGrupos"></div></div>
   <div class="card"><div class="title">Exercícios</div><div id="listaExercicios"></div></div>
+
+  <div class="modernCard">
+    <div class="title">Exercícios arquivados</div>
+    <div class="muted">O histórico é preservado. Reative quando voltar a usar o exercício.</div>
+    <div id="exerciciosArquivadosPanel"></div>
+  </div>
 </section>
 
 <section id="view-historico" class="hidden">
@@ -448,6 +538,21 @@ input,select,textarea{background:#f4f7f5;color:#08100d;border:2px solid transpar
   </div>
   <div class="swipeHint">Deslize lateralmente sobre o resumo para mudar de dia.</div>
   <div id="sessaoSelecionadaInfo" class="selectedSessionInfo"></div><div id="resumoDataBox"></div>
+
+  <div class="monthlyIntelHeader">
+    <div>
+      <div class="eyebrow">INTELIGÊNCIA MENSAL</div>
+      <h2>Onde você está e onde melhorar</h2>
+    </div>
+  </div>
+
+  <div class="monthlyIntelControls">
+    <button class="iconButton" onclick="mudarMesInteligencia(-1)">‹</button>
+    <input id="mesInteligencia" type="month" onchange="renderRelatorioMensalInteligente()">
+    <button class="iconButton" onclick="mudarMesInteligencia(1)">›</button>
+  </div>
+
+  <div id="relatorioMensalInteligente"></div>
 </section>
 
 
@@ -708,6 +813,13 @@ function mudarMes(delta){calendarMonth.setMonth(calendarMonth.getMonth()+delta);
 function localDateKey(date){
  let y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,"0"),d=String(date.getDate()).padStart(2,"0");
  return `${y}-${m}-${d}`;
+}
+
+function diasTreinoReais(){
+ const dias=new Map();
+ (db.sessoes||[]).forEach(s=>{const k=dataLocalRegistro(s.data);if(k)dias.set(k,{tipo:"treino",grupoId:s.grupoId,sessaoId:s.id})});
+ (db.treinos||[]).forEach(t=>{const k=dataLocalRegistro(t.data);if(k&&!dias.has(k))dias.set(k,{tipo:"treino",grupoId:t.grupoId||exerciseById(t.exercicioId)?.grupoId||""})});
+ return dias;
 }
 function renderCalendarioMensal(){
  let byDay={};
@@ -1218,7 +1330,7 @@ function renderHomeRedesign(){
 
 function renderResumo(){document.getElementById("heroSessoes").textContent=db.sessoes.length;document.getElementById("heroVolume").textContent=db.treinos.reduce((s,t)=>s+totalVolume(t),0).toFixed(0);renderHomeRedesign();renderCalendarioMensal();try{renderDashboardInteligente()}catch(e){console.warn("Dashboard:",e)}renderVolumeMusculos();const ult=[...db.sessoes].sort((a,b)=>new Date(b.data)-new Date(a.data)).slice(0,6);document.getElementById("ultimasSessoes").innerHTML=ult.length?ult.map(s=>{let g=groupById(s.grupoId);let ts=sessaoTreinos(s);return `<div class="exercise"><b>${g?.letra||""} ${g?.nome||"Treino"}</b> <span class="badge">${fmtDate(s.data)}</span><br><span class="muted">${ts.length} exercícios · ${ts.reduce((a,t)=>a+t.sets.length,0)} séries · volume ${sessaoVolume(s).toFixed(0)}${s.duracaoMin?` · ${s.duracaoMin} min`:""}</span>${s.comentario?`<div class="note">📝 ${s.comentario}</div>`:""}<details><summary>Ver ordem feita</summary>${ts.map((t,i)=>`${i+1}. ${exerciseName(t.exercicioId)} — ${t.sets.length} séries`).join("<br>")}</details></div>`}).join(""):'<div class="empty">Sem sessões finalizadas ainda.</div>'}
 function renderSessaoStatus(){let el=document.getElementById("sessaoStatus");let tx=document.getElementById("comentarioSessao");if(!el)return;if(!sessao){el.innerHTML="Nenhuma sessão iniciada.";if(tx)tx.value="";
- [["recSono"],["recEnergia"],["recEstresse"],["recDor"]].forEach(([id])=>{let er=document.getElementById(id);if(er)er.value=""});return}let g=groupById(sessao.grupoId);let total=db.exercicios.filter(e=>e.grupoId===sessao.grupoId).length||1;let feitos=sessao.treinoIds.length;let pct=Math.min(100,Math.round((feitos/total)*100));let min=Math.max(0,Math.round((new Date()-new Date(sessao.data))/60000));let series=sessaoTreinos(sessao).reduce((a,t)=>a+t.sets.length,0);el.innerHTML=`Sessão em andamento: <b>${g?.letra||""} ${g?.nome||""}</b><div class="progress"><div class="progressbar" style="width:${pct}%"></div></div>${feitos}/${total} exercícios · ${series} séries · ${min} min`; if(tx && tx.value!== (sessao.comentario||"")) tx.value=sessao.comentario||"";
+ [["recSono"],["recEnergia"],["recEstresse"],["recDor"]].forEach(([id])=>{let er=document.getElementById(id);if(er)er.value=""});return}let g=groupById(sessao.grupoId);let total=db.exercicios.filter(e=>e.grupoId===sessao.grupoId&&!e.arquivado).length||1;let feitos=sessao.treinoIds.length;let pct=Math.min(100,Math.round((feitos/total)*100));let min=Math.max(0,Math.round((new Date()-new Date(sessao.data))/60000));let series=sessaoTreinos(sessao).reduce((a,t)=>a+t.sets.length,0);el.innerHTML=`Sessão em andamento: <b>${g?.letra||""} ${g?.nome||""}</b><div class="progress"><div class="progressbar" style="width:${pct}%"></div></div>${feitos}/${total} exercícios · ${series} séries · ${min} min`; if(tx && tx.value!== (sessao.comentario||"")) tx.value=sessao.comentario||"";
  let r=sessao.recuperacao||{};
  [["recSono","sono"],["recEnergia","energia"],["recEstresse","estresse"],["recDor","dor"]].forEach(([id,k])=>{let elr=document.getElementById(id);if(elr&&elr.value!==String(r[k]||""))elr.value=r[k]||""})}
 function metricCards(exId){const l=lastTreino(exId),b=bests(exId);if(!l)return '<div class="muted">Sem registro ainda.</div>';return `<div class="metricgrid"><div class="metric"><div class="label">Último</div><div class="value">${l.sets.length} séries</div></div><div class="metric"><div class="label">Média último</div><div class="value">${avgPeso(l).toFixed(1)}kg · ${avgReps(l).toFixed(1)} reps</div></div><div class="metric"><div class="label">PR carga</div><div class="value">${maxPeso(b.bestCarga)} kg</div></div><div class="metric"><div class="label">PR reps</div><div class="value">${maxReps(b.bestReps)}</div></div><div class="metric"><div class="label">PR volume</div><div class="value">${totalVolume(b.bestVolume).toFixed(0)}</div></div><div class="metric"><div class="label">PR 1RM</div><div class="value">${bestSet1RM(b.best1rm).toFixed(1)} kg</div></div></div>`}
@@ -1280,7 +1392,7 @@ function salvarRecuperacao(){
    sono:document.getElementById("recSono")?.value||"",
    energia:document.getElementById("recEnergia")?.value||"",
    estresse:document.getElementById("recEstresse")?.value||"",
-   dor:document.getElementById("recDor")?.value||""
+   dor:document.getElementById("recDor")?.value||"",notaTreino:document.getElementById("recNotaTreino")?.value||""
  };
  saveActive();
 }
@@ -1359,7 +1471,7 @@ function renderTrainingHero(){
  const g=groupById(sessao.grupoId);
  const finalizados=sessaoTreinos(sessao);
  const feitos=new Set(finalizados.map(t=>t.exercicioId)).size;
- const total=db.exercicios.filter(e=>e.grupoId===sessao.grupoId).length;
+ const total=db.exercicios.filter(e=>e.grupoId===sessao.grupoId&&!e.arquivado).length;
  const seriesFinalizadas=finalizados.reduce((a,t)=>a+(t.sets||[]).length,0);
  const seriesAbertas=Object.entries(activeSets).reduce((a,[id,v])=>{
    return a+(exerciseById(id)?.grupoId===sessao.grupoId?(v||[]).length:0);
@@ -1421,6 +1533,7 @@ function renderHistoricoTreinoCompleto(){
  let ss=db.sessoes.filter(s=>s.data.slice(0,10)===data).sort((a,b)=>new Date(a.data)-new Date(b.data));
  if(!ss.length){res.innerHTML="";box.innerHTML='<div class="card empty">Nenhum treino completo nessa data.</div>';drawChart([]);return}
  let s=ss.find(x=>x.id===sel.value)||ss[0]; if(sel.value!==s.id)sel.value=s.id;
+ const periodBox=periodizationCardHtml(s.grupoId);
  let g=groupById(s.grupoId),ts=sessaoTreinos(s);
  let totalSeries=ts.reduce((a,t)=>a+t.sets.length,0),vol=sessaoVolume(s);
  res.innerHTML=`<div class="metricgrid"><div class="metric"><div class="label">Treino</div><div class="value">${g?.letra||""} ${g?.nome||""}</div></div><div class="metric"><div class="label">Volume</div><div class="value">${vol.toFixed(0)}</div></div><div class="metric"><div class="label">Exercícios</div><div class="value">${ts.length}</div></div><div class="metric"><div class="label">Séries</div><div class="value">${totalSeries}</div></div></div>${s.comentario?`<div class="note">📝 ${s.comentario}</div>`:""}`;
@@ -1595,6 +1708,7 @@ function renderResumoData(){
    ${(rec.sono||rec.energia||rec.estresse||rec.dor)?`<div class="note">Recuperação — Sono: ${rec.sono||"-"}/10 · Energia: ${rec.energia||"-"}/10 · Estresse: ${rec.estresse||"-"}/10 · Dor: ${rec.dor||"-"}/10</div>`:""}
    ${s.comentario?`<div class="note">📝 ${s.comentario}</div>`:""}
  </div><div class="card"><div class="title">Desempenho por músculo</div>${muscleHtml||'<div class="empty">Sem exercícios.</div>'}</div>`;
+ box.innerHTML += periodBox + cardRecuperacaoSessao(s);
  initResumoSwipe();
 }
 
@@ -1628,7 +1742,7 @@ function renderListaCompletaHistorico(){
       const n=treinos(e.id).length;
       const rec=allExerciseRecords(e.id);
       return `<div class="historyExerciseLine ${selectedHistoryExerciseId===e.id?"selected":""}" onclick="selecionarExercicioHistorico('${e.id}')">
-        <div class="exerciseVisualRow"><div class="exerciseThumb">${muscleEmoji(e.musculo)}</div><div><b>${e.nome}</b><br><span class="muted">${n} registro(s)${rec?` · recorde ${maxPeso(rec.bestCarga)} kg`:""}</span></div><div class="exerciseTrendIcon">↗</div></div>
+        <div class="exerciseVisualRow"><div class="exerciseThumb">${muscleEmoji(e.musculo)}</div><div><b>${e.nome}</b> ${e.arquivado?'<span class="archiveBadge">Arquivado</span>':''}<br><span class="muted">${n} registro(s)${rec?` · recorde ${maxPeso(rec.bestCarga)} kg`:""}</span></div><div class="exerciseTrendIcon">↗</div></div>
       </div>`;
    }).join("")}
  `).join("");
@@ -1681,7 +1795,7 @@ function histLabel(m){return({volume:'Volume',carga:'Carga máxima',reps:'Repeti
 function histFormat(v,m){return m==='volume'?v.toFixed(0)+' kg':(m==='carga'||m==='mediaPeso'||m==='rm1')?v.toFixed(1)+' kg':v.toFixed(1)}
 function drawHistChart(id,items,m,getter=histMetric){let c=document.getElementById(id);if(!c)return;let xctx=c.getContext('2d'),W=c.width=680,H=c.height=280,p={l:48,r:22,t:20,b:42};xctx.fillStyle='#020617';xctx.fillRect(0,0,W,H);let vals=items.map(i=>getter(i,m));if(!vals.length){xctx.fillStyle='#94a3b8';xctx.fillText('Sem dados',300,140);return}let mn=Math.min(...vals),mx=Math.max(...vals);if(mx===mn)mx=mn+1;let X=i=>p.l+(items.length===1?0:i*(W-p.l-p.r)/(items.length-1)),Y=v=>p.t+(mx-v)*(H-p.t-p.b)/(mx-mn);xctx.strokeStyle='#334155';for(let i=0;i<4;i++){let yy=p.t+i*(H-p.t-p.b)/3;xctx.beginPath();xctx.moveTo(p.l,yy);xctx.lineTo(W-p.r,yy);xctx.stroke()}xctx.strokeStyle='#38bdf8';xctx.lineWidth=4;xctx.beginPath();items.forEach((it,i)=>i?xctx.lineTo(X(i),Y(vals[i])):xctx.moveTo(X(i),Y(vals[i])));xctx.stroke();items.forEach((it,i)=>{xctx.fillStyle=vals[i]===Math.max(...vals)?'#f59e0b':'#22c55e';xctx.beginPath();xctx.arc(X(i),Y(vals[i]),vals[i]===Math.max(...vals)?7:5,0,Math.PI*2);xctx.fill()});xctx.fillStyle='#94a3b8';xctx.font='12px Arial';let step=Math.max(1,Math.ceil(items.length/6));items.forEach((it,i)=>{if(i%step===0||i===items.length-1){let d=new Date(it.data);xctx.fillText(`${d.getDate()}/${d.getMonth()+1}`,X(i)-12,H-14)}});xctx.fillText(histFormat(mx,m),4,p.t+5);xctx.fillText(histFormat(mn,m),4,H-p.b)}
 function allExerciseRecords(id){let all=treinos(id);if(!all.length)return null;return{all,bestCarga:all.reduce((a,b)=>maxPeso(b)>maxPeso(a)?b:a,all[0]),bestVol:all.reduce((a,b)=>totalVolume(b)>totalVolume(a)?b:a,all[0]),bestRm:all.reduce((a,b)=>bestSet1RM(b)>bestSet1RM(a)?b:a,all[0]),bestRep:all.reduce((a,b)=>maxReps(b)>maxReps(a)?b:a,all[0])}}
-function renderHistoricoExercicioNovo(){let box=document.getElementById('historicoNovoConteudo'),id=selectedHistoryExerciseId||document.getElementById('exercicioHistoricoNovo')?.value;if(!id){renderVisaoGeralHistorico();return}let e=exerciseById(id),r=allExerciseRecords(id);if(!e||!r){box.innerHTML='<div class="card empty">Selecione um exercício com histórico.</div>';return}let asc=[...r.all].sort((a,b)=>new Date(a.data)-new Date(b.data)),totalVol=r.all.reduce((s,t)=>s+totalVolume(t),0),totalSets=r.all.reduce((s,t)=>s+t.sets.length,0),best=Math.max(...asc.map(t=>histMetric(t,novoHistoryMetric)));box.innerHTML=`<div class="card historyHero"><div class="title">${e.nome}</div><div class="muted">${e.musculo||'Sem músculo'}</div></div><div class="card"><div class="title">Recordes do exercício</div><div class="recordGrid"><div class="recordCard"><div class="label">Maior carga</div><div class="value">${maxPeso(r.bestCarga)} kg</div><div class="mini">${fmtDate(r.bestCarga.data)}</div></div><div class="recordCard"><div class="label">Maior volume</div><div class="value">${totalVolume(r.bestVol).toFixed(0)} kg</div><div class="mini">${fmtDate(r.bestVol.data)}</div></div><div class="recordCard"><div class="label">Melhor 1RM</div><div class="value">${bestSet1RM(r.bestRm).toFixed(1)} kg</div><div class="mini">${fmtDate(r.bestRm.data)}</div></div><div class="recordCard"><div class="label">Mais repetições</div><div class="value">${maxReps(r.bestRep)}</div><div class="mini">${fmtDate(r.bestRep.data)}</div></div></div></div><div class="card"><div class="title">Estatísticas completas</div><div class="historyStats"><div class="historyStat"><div class="k">Treinos</div><div class="v">${r.all.length}</div></div><div class="historyStat"><div class="k">Séries totais</div><div class="v">${totalSets}</div></div><div class="historyStat"><div class="k">Volume acumulado</div><div class="v">${(totalVol/1000).toFixed(1)} t</div></div><div class="historyStat"><div class="k">Carga média</div><div class="v">${media(r.all.map(avgPeso)).toFixed(1)} kg</div></div></div></div><div class="card"><div class="chartLegend"><div><div class="title">Evolução completa</div><div class="muted">Todos os registros</div></div><b>${histLabel(novoHistoryMetric)}</b></div><div class="metricChips">${['volume','carga','rm1','reps','mediaPeso','mediaReps'].map(m=>`<button class="${novoHistoryMetric===m?'activeMetric':''}" onclick="novoHistoryMetric='${m}';renderHistoricoNovo()">${histLabel(m)}</button>`).join('')}</div><div class="chartWrap"><canvas id="historyExerciseChart"></canvas></div></div><div class="card"><div class="title">Linha do tempo</div><div class="historyScroller">${[...r.all].map(t=>`<div class="timelineCard ${histMetric(t,novoHistoryMetric)===best?'best':''}" onclick="abrirResumoDia('${(t.data||'').slice(0,10)}')"><div class="date">${fmtDate(t.data)} ${histMetric(t,novoHistoryMetric)===best?'🏆':''}</div><div class="mini">${t.sets.length} séries · ${maxPeso(t)} kg máx.</div><div class="mini">${histLabel(novoHistoryMetric)}: <b>${histFormat(histMetric(t,novoHistoryMetric),novoHistoryMetric)}</b></div></div>`).join('')}</div></div><div class="card"><div class="title">Todos os treinos deste exercício</div>${r.all.map(t=>`<div class="sessionListCard"><b>${fmtDate(t.data)}</b><br><span class="muted">${t.sets.length} séries · volume ${totalVolume(t).toFixed(0)} kg · 1RM ${bestSet1RM(t).toFixed(1)} kg</span><details><summary>Ver todas as séries</summary>${setsTable(t)}</details></div>`).join('')}</div>`;setTimeout(()=>drawHistChart('historyExerciseChart',asc,novoHistoryMetric),0)}
+function renderHistoricoExercicioNovo(){let box=document.getElementById('historicoNovoConteudo'),id=selectedHistoryExerciseId||document.getElementById('exercicioHistoricoNovo')?.value;if(!id){renderVisaoGeralHistorico();return}let e=exerciseById(id),r=allExerciseRecords(id);if(!e||!r){box.innerHTML='<div class="card empty">Selecione um exercício com histórico.</div>';return}let asc=[...r.all].sort((a,b)=>new Date(a.data)-new Date(b.data)),totalVol=r.all.reduce((s,t)=>s+totalVolume(t),0),totalSets=r.all.reduce((s,t)=>s+t.sets.length,0),best=Math.max(...asc.map(t=>histMetric(t,novoHistoryMetric)));box.innerHTML=`<div class="card historyHero"><div class="title">${e.nome}</div><div class="muted">${e.musculo||'Sem músculo'}</div></div><div class="card"><div class="title">Recordes do exercício</div>${(()=>{const best=bestHistoricalWorkout(exId);if(!best)return "";return `<div class="bestWorkoutCard"><div class="bestWorkoutBadge">MELHOR TREINO DO HISTÓRICO</div><div class="title" style="margin-top:8px">${fmtDate(best.data)}</div><div class="muted">${best.sets.length} séries · ${maxPeso(best)} kg máx. · ${totalVolume(best).toFixed(0)} kg volume</div><div style="margin-top:8px">${hypertrophyBadgeHtml(best)}</div><details><summary>Expandir melhor treino</summary>${setsTable(best)}</details></div>`})()}<div class="recordGrid"><div class="recordCard"><div class="label">Maior carga</div><div class="value">${maxPeso(r.bestCarga)} kg</div><div class="mini">${fmtDate(r.bestCarga.data)}</div></div><div class="recordCard"><div class="label">Maior volume</div><div class="value">${totalVolume(r.bestVol).toFixed(0)} kg</div><div class="mini">${fmtDate(r.bestVol.data)}</div></div><div class="recordCard"><div class="label">Melhor 1RM</div><div class="value">${bestSet1RM(r.bestRm).toFixed(1)} kg</div><div class="mini">${fmtDate(r.bestRm.data)}</div></div><div class="recordCard"><div class="label">Mais repetições</div><div class="value">${maxReps(r.bestRep)}</div><div class="mini">${fmtDate(r.bestRep.data)}</div></div></div></div><div class="card"><div class="title">Estatísticas completas</div>${(()=>{const hp=historicalProgressSummary(exId);return `<div class="progressHistoryCard"><b>Progressão histórica: ${hp.trend}</b><div class="progressTrend">${hp.delta>=0?"+":""}${hp.delta.toFixed(1)}% considerando todo o histórico, carga, volume, 1RM estimado e adequação à faixa de hipertrofia.</div><div class="progressHistoryBar"><div class="progressHistoryFill" style="width:${Math.max(5,Math.min(100,hp.score))}%"></div></div></div>`})()}<div class="historyStats"><div class="historyStat"><div class="k">Treinos</div><div class="v">${r.all.length}</div></div><div class="historyStat"><div class="k">Séries totais</div><div class="v">${totalSets}</div></div><div class="historyStat"><div class="k">Volume acumulado</div><div class="v">${(totalVol/1000).toFixed(1)} t</div></div><div class="historyStat"><div class="k">Carga média</div><div class="v">${media(r.all.map(avgPeso)).toFixed(1)} kg</div></div></div></div><div class="card"><div class="chartLegend"><div><div class="title">Evolução completa</div><div class="muted">Todos os registros</div></div><b>${histLabel(novoHistoryMetric)}</b></div><div class="metricChips">${['volume','carga','rm1','reps','mediaPeso','mediaReps'].map(m=>`<button class="${novoHistoryMetric===m?'activeMetric':''}" onclick="novoHistoryMetric='${m}';renderHistoricoNovo()">${histLabel(m)}</button>`).join('')}</div><div class="chartWrap"><canvas id="historyExerciseChart"></canvas></div></div><div class="card"><div class="title">Linha do tempo</div><div class="historyScroller">${[...r.all].map(t=>`<div class="timelineCard ${histMetric(t,novoHistoryMetric)===best?'best':''}" onclick="abrirResumoDia('${(t.data||'').slice(0,10)}')"><div class="date">${fmtDate(t.data)} ${histMetric(t,novoHistoryMetric)===best?'🏆':''}</div><div class="mini">${t.sets.length} séries · ${maxPeso(t)} kg máx.</div><div class="mini">${histLabel(novoHistoryMetric)}: <b>${histFormat(histMetric(t,novoHistoryMetric),novoHistoryMetric)}</b></div></div>`).join('')}</div></div><div class="card"><div class="title">Todos os treinos deste exercício</div>${r.all.map(t=>`<div class="sessionListCard"><b>${fmtDate(t.data)}</b><br><span class="muted">${t.sets.length} séries · volume ${totalVolume(t).toFixed(0)} kg · 1RM ${bestSet1RM(t).toFixed(1)} kg</span><details><summary>Ver todas as séries</summary>${setsTable(t)}</details></div>`).join('')}</div>`;setTimeout(()=>drawHistChart('historyExerciseChart',asc,novoHistoryMetric),0)}
 function sessMetric(s,m){if(m==='duracao')return Number(s.duracaoMin)||0;if(m==='series')return sessaoTreinos(s).reduce((a,t)=>a+t.sets.length,0);if(m==='exercicios')return sessaoTreinos(s).length;return sessaoVolume(s)}
 function sessLabel(m){return({volume:'Volume',duracao:'Duração',series:'Séries',exercicios:'Exercícios'})[m]||'Volume'}
 function sessFmt(v,m){return m==='volume'?v.toFixed(0)+' kg':m==='duracao'?v.toFixed(0)+' min':v.toFixed(0)}
@@ -1705,7 +1819,405 @@ function downloadFile(name,content,type){let blob=new Blob([content],{type}),a=d
 }
 function resetar(){if(!confirm("Apagar todos os dados?"))return;db=defaultDb();sessao=null;activeSets={};inputDraft={};save();saveActive();renderAll()}
 function safeCall(fn,nome){try{fn()}catch(e){console.warn(nome||fn.name,e)}}
-function renderAll(){
+
+function monthKeyFromDate(value){
+ const d=new Date(value);
+ if(Number.isNaN(d.getTime()))return "";
+ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`;
+}
+function currentMonthKey(){
+ const d=new Date();
+ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`;
+}
+function previousMonthKey(key){
+ const [y,m]=key.split("-").map(Number);
+ const d=new Date(y,m-2,1);
+ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`;
+}
+function mudarMesInteligencia(delta){
+ const input=document.getElementById("mesInteligencia");
+ if(!input)return;
+ if(!input.value)input.value=currentMonthKey();
+ const [y,m]=input.value.split("-").map(Number);
+ const d=new Date(y,m-1+delta,1);
+ input.value=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`;
+ renderRelatorioMensalInteligente();
+}
+function pctDeltaAtual(atual,anterior){
+ if(!anterior)return atual?100:0;
+ return ((atual-anterior)/anterior)*100;
+}
+function deltaHtmlMensal(atual,anterior,sufixo=""){
+ const d=pctDeltaAtual(atual,anterior);
+ const cls=d>2?"deltaUp":d<-2?"deltaDown":"deltaFlat";
+ const seta=d>2?"↑":d<-2?"↓":"→";
+ return `<div class="delta ${cls}">${seta} ${Math.abs(d).toFixed(0)}% vs. mês anterior${sufixo}</div>`;
+}
+function dadosDoMesInteligencia(key){
+ const sessoes=(db.sessoes||[]).filter(s=>monthKeyFromDate(s.data)===key);
+ const treinos=sessoes.flatMap(s=>sessaoTreinos(s));
+ const marcacoes=(db.marcacoes||[]).filter(m=>String(m.data||"").slice(0,7)===key);
+ const diasMusculacao=new Set(sessoes.map(s=>dataLocalRegistro(s.data)));
+ const diasCardio=new Set();
+ const diasTreinoManual=new Set();
+
+ marcacoes.forEach(m=>{
+   const tipo=String(m.tipo||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+   if(tipo==="cardio"||tipo==="card"||tipo==="ca"||tipo.includes("cardio"))diasCardio.add(m.data);
+   if(tipo==="treino")diasTreinoManual.add(m.data);
+ });
+
+ const diasAtivos=new Set([...diasMusculacao,...diasCardio,...diasTreinoManual]);
+ const volume=treinos.reduce((a,t)=>a+totalVolume(t),0);
+ const series=treinos.reduce((a,t)=>a+(t.sets?.length||0),0);
+ const duracao=sessoes.reduce((a,s)=>a+(Number(s.duracaoMin)||0),0);
+ const exercicios=treinos.length;
+
+ const musculos={};
+ treinos.forEach(t=>{
+   const ex=exerciseById(t.exercicioId);
+   const lista=(ex?.musculo||"Sem músculo").split(/[,;/]+/).map(x=>x.trim()).filter(Boolean);
+   lista.forEach(m=>{
+     if(!musculos[m])musculos[m]={series:0,volume:0,sessoes:new Set()};
+     musculos[m].series+=(t.sets?.length||0);
+     musculos[m].volume+=totalVolume(t);
+     musculos[m].sessoes.add(dataLocalRegistro(t.data));
+   });
+ });
+
+ const grupos={};
+ sessoes.forEach(s=>{
+   const g=groupById(s.grupoId);
+   const nome=g?.letra||g?.nome||"Treino";
+   grupos[nome]=(grupos[nome]||0)+1;
+ });
+
+ let recordes=0;
+ treinos.forEach(t=>{
+   const prev=(db.treinos||[]).filter(x=>x.exercicioId===t.exercicioId && new Date(x.data)<new Date(t.data));
+   if(!prev.length)return;
+   if(maxPeso(t)>Math.max(...prev.map(maxPeso)))recordes++;
+   else if(bestSet1RM(t)>Math.max(...prev.map(bestSet1RM)))recordes++;
+   else if(totalVolume(t)>Math.max(...prev.map(totalVolume)))recordes++;
+ });
+
+ const sessoesComRecuperacao=sessoes.filter(s=>s.recuperacao && (s.recuperacao.sono||s.recuperacao.energia||s.recuperacao.estresse||s.recuperacao.dor));
+ const energiaMedia=media(sessoesComRecuperacao.map(s=>Number(s.recuperacao.energia)).filter(Number.isFinite));
+ const sonoMedio=media(sessoesComRecuperacao.map(s=>Number(s.recuperacao.sono)).filter(Number.isFinite));
+
+ return {
+   key,sessoes,treinos,diasMusculacao,diasCardio,diasTreinoManual,diasAtivos,
+   volume,series,duracao,exercicios,musculos,grupos,recordes,
+   energiaMedia:Number.isFinite(energiaMedia)?energiaMedia:null,
+   sonoMedio:Number.isFinite(sonoMedio)?sonoMedio:null
+ };
+}
+function gerarInsightsMensais(atual,anterior){
+ const fortes=[],alertas=[],prioridades=[];
+ const dias=atual.diasAtivos.size;
+ const treinoDias=atual.diasMusculacao.size;
+ const cardioDias=atual.diasCardio.size;
+ const volumeDelta=pctDeltaAtual(atual.volume,anterior.volume);
+ const seriesDelta=pctDeltaAtual(atual.series,anterior.series);
+
+ if(dias>=16)fortes.push(["🔥","Consistência forte",`${dias} dias ativos no mês. Você manteve uma frequência alta e sustentável.`]);
+ else if(dias>=10)fortes.push(["✓","Boa regularidade",`${dias} dias ativos no mês. Há uma base consistente para evoluir.`]);
+ else alertas.push(["⚠","Frequência baixa",`Foram ${dias} dias ativos. Para ganhar consistência, tente aumentar gradualmente a frequência semanal.`]);
+
+ if(atual.recordes>=5)fortes.push(["🏆","Progressão clara",`${atual.recordes} recordes no mês indicam evolução real de carga, força estimada ou volume.`]);
+ else if(atual.recordes===0 && atual.treinos.length)alertas.push(["↔","Sem novos recordes","O desempenho ficou estável. Pode ser hora de ajustar progressão, descanso ou seleção de cargas."]);
+
+ if(volumeDelta>8)fortes.push(["↗","Volume em crescimento",`O volume mensal subiu ${volumeDelta.toFixed(0)}% em relação ao mês anterior.`]);
+ if(volumeDelta<-12)alertas.push(["↓","Queda de volume",`O volume caiu ${Math.abs(volumeDelta).toFixed(0)}%. Verifique faltas, fadiga ou redução excessiva de carga.`]);
+
+ const muscleEntries=Object.entries(atual.musculos).sort((a,b)=>b[1].series-a[1].series);
+ if(muscleEntries.length){
+   const max=muscleEntries[0][1].series;
+   const min=muscleEntries[muscleEntries.length-1][1].series;
+   if(max>0 && min/max<0.35 && muscleEntries.length>=4){
+     alertas.push(["⚖","Distribuição desequilibrada",`${muscleEntries[0][0]} recebeu ${max} séries, enquanto ${muscleEntries[muscleEntries.length-1][0]} recebeu apenas ${min}.`]);
+     prioridades.push(["1","Equilibrar grupos musculares",`Aumente gradualmente o volume de ${muscleEntries[muscleEntries.length-1][0]} ou revise se esse músculo está sendo registrado corretamente.`]);
+   }
+ }
+
+ if(cardioDias===0)prioridades.push(["2","Adicionar cardio", "Inclua ao menos 1–2 sessões semanais de cardio, conforme sua recuperação e objetivo."]);
+ else if(cardioDias>=4)fortes.push(["🏃","Cardio presente",`${cardioDias} dias de cardio registrados no mês.`]);
+
+ if(treinoDias>0 && atual.duracao/treinoDias>80)alertas.push(["⏱","Sessões longas",`A duração média foi ${(atual.duracao/treinoDias).toFixed(0)} minutos. Considere reduzir pausas ou distribuir melhor o volume.`]);
+
+ if(atual.energiaMedia!==null && atual.energiaMedia<6)alertas.push(["🔋","Energia baixa",`Energia média de ${atual.energiaMedia.toFixed(1)}/10 nos treinos registrados.`]);
+ if(atual.sonoMedio!==null && atual.sonoMedio<6)prioridades.push(["3","Priorizar recuperação",`Sono médio percebido de ${atual.sonoMedio.toFixed(1)}/10. Melhore regularidade e duração antes de aumentar muito o volume.`]);
+
+ if(seriesDelta>20)prioridades.push(["4","Controlar progressão",`As séries subiram ${seriesDelta.toFixed(0)}%. Mantenha atenção à fadiga e ao desempenho das últimas séries.`]);
+
+ if(!prioridades.length){
+   prioridades.push(["1","Progressão gradual","Mantenha a frequência e tente pequenas progressões de carga ou repetições nos exercícios principais."]);
+   prioridades.push(["2","Registrar recuperação","Preencha sono, energia, estresse e dor para o app identificar melhor o que melhora ou piora seu desempenho."]);
+ }
+
+ return {fortes,alertas,prioridades};
+}
+function renderRelatorioMensalInteligente(){
+ const __recMonth=document.getElementById("mesInteligencia")?.value||currentMonthKey();
+ const input=document.getElementById("mesInteligencia");
+ const box=document.getElementById("relatorioMensalInteligente");
+ if(!input||!box)return;
+ if(!input.value)input.value=currentMonthKey();
+
+ const atual=dadosDoMesInteligencia(input.value);
+ const anterior=dadosDoMesInteligencia(previousMonthKey(input.value));
+ const insights=gerarInsightsMensais(atual,anterior);
+
+ if(!atual.sessoes.length && !atual.diasCardio.size && !atual.diasTreinoManual.size){
+   box.innerHTML='<div class="intelCard monthlyEmpty">Ainda não há atividades registradas neste mês.</div>';
+   return;
+ }
+
+ const dias=atual.diasAtivos.size;
+ const treinoDias=atual.diasMusculacao.size;
+ const cardioDias=atual.diasCardio.size;
+ const avgVol=treinoDias?atual.volume/treinoDias:0;
+ const avgDur=treinoDias?atual.duracao/treinoDias:0;
+
+ let score=0;
+ score+=Math.min(35,dias*2);
+ score+=Math.min(25,atual.recordes*4);
+ score+=atual.volume>=anterior.volume?15:8;
+ score+=cardioDias?10:0;
+ score+=Object.keys(atual.musculos).length>=4?15:8;
+ score=Math.min(100,Math.round(score));
+
+ const label=score>=85?"Excelente mês":score>=70?"Bom progresso":score>=55?"Em evolução":"Precisa de ajuste";
+ const angle=`${score*3.6}deg`;
+
+ const muscleEntries=Object.entries(atual.musculos).sort((a,b)=>b[1].series-a[1].series);
+ const maxSeries=Math.max(1,...muscleEntries.map(x=>x[1].series));
+
+ const pontos=(arr,empty)=>arr.length?arr.map(([ic,t,txt])=>`<div class="intelPoint"><div class="intelIcon">${ic}</div><div><b>${t}</b><p>${txt}</p></div></div>`).join(""):`<div class="muted">${empty}</div>`;
+
+ box.innerHTML=`
+ <div class="monthlyHero">
+   <div class="monthlyHeroTop">
+     <div>
+       <div class="monthlyHeroTitle">Índice mensal de treino</div>
+       <div class="monthlyHeroScore">${score}/100</div>
+       <div class="monthlyHeroLabel">${label}</div>
+     </div>
+     <div class="monthlyHeroRing" style="--angle:${angle}"><span><b>${dias}</b>dias ativos</span></div>
+   </div>
+   <div class="monthlyMetricGrid">
+     <div class="monthlyMetric"><div class="v">${treinoDias}</div><div class="k">dias de musculação</div>${deltaHtmlMensal(treinoDias,anterior.diasMusculacao.size)}</div>
+     <div class="monthlyMetric"><div class="v">${cardioDias}</div><div class="k">dias de cardio</div>${deltaHtmlMensal(cardioDias,anterior.diasCardio.size)}</div>
+     <div class="monthlyMetric"><div class="v">${(atual.volume/1000).toFixed(1)} t</div><div class="k">volume total</div>${deltaHtmlMensal(atual.volume,anterior.volume)}</div>
+     <div class="monthlyMetric"><div class="v">${atual.recordes}</div><div class="k">recordes</div>${deltaHtmlMensal(atual.recordes,anterior.recordes)}</div>
+     <div class="monthlyMetric"><div class="v">${atual.series}</div><div class="k">séries</div>${deltaHtmlMensal(atual.series,anterior.series)}</div>
+     <div class="monthlyMetric"><div class="v">${avgDur.toFixed(0)} min</div><div class="k">duração média</div>${deltaHtmlMensal(avgDur,anterior.diasMusculacao.size?anterior.duracao/anterior.diasMusculacao.size:0)}</div>
+   </div>
+ </div>
+
+ <div class="intelCard">
+   <div class="intelCardTitle">Seu mês em números</div>
+   <div class="groupFrequencyGrid">
+     ${Object.entries(atual.grupos).sort((a,b)=>b[1]-a[1]).map(([g,n])=>`<div class="groupFrequencyItem"><b>${n}</b><span>Treino ${g}</span></div>`).join("") || '<div class="muted">Sem grupos registrados.</div>'}
+     <div class="groupFrequencyItem"><b>${avgVol.toFixed(0)}</b><span>kg por sessão</span></div>
+   </div>
+ </div>
+
+ <div class="intelCard">
+   <div class="intelCardTitle">Distribuição por músculo</div>
+   ${muscleEntries.length?muscleEntries.map(([m,v])=>`<div class="muscleMonthlyRow"><div class="muscleMonthlyName">${m}</div><div class="muscleMonthlyBar"><div class="muscleMonthlyFill" style="width:${Math.max(5,v.series/maxSeries*100)}%"></div></div><div class="muscleMonthlyValue">${v.series} séries</div></div>`).join(""):'<div class="muted">Sem músculos registrados.</div>'}
+ </div>
+
+ <div class="intelCard">
+   <div class="intelCardTitle">Pontos fortes</div>
+   ${pontos(insights.fortes,"Nenhum ponto forte claro ainda — continue registrando para gerar uma análise melhor.")}
+ </div>
+
+ <div class="intelCard">
+   <div class="intelCardTitle">Onde está perdendo desempenho</div>
+   ${pontos(insights.alertas,"Nenhum alerta importante identificado neste mês.")}
+ </div>
+
+ ${(()=>{const rd=recoveryDashboardData(input.value);const corr=correlationsRecoveryPerformance(input.value);return `
+ <div class="intelCard"><div class="intelCardTitle">Dashboard de recuperação</div><div class="recoveryDashboardGrid">
+ <div class="recoveryMetricCard"><div class="v">${rd.avg.sono!==null?rd.avg.sono.toFixed(1):"—"}</div><div class="k">Sono médio /10</div></div>
+ <div class="recoveryMetricCard"><div class="v">${rd.avg.energia!==null?rd.avg.energia.toFixed(1):"—"}</div><div class="k">Energia média /10</div></div>
+ <div class="recoveryMetricCard"><div class="v">${rd.avg.dor!==null?rd.avg.dor.toFixed(1):"—"}</div><div class="k">Dor média /10</div></div>
+ <div class="recoveryMetricCard"><div class="v">${rd.avg.notaTreino!==null?rd.avg.notaTreino.toFixed(1):"—"}</div><div class="k">Nota do treino /10</div></div>
+ </div></div>
+ <div class="intelCard"><div class="intelCardTitle">Relação recuperação × desempenho</div>
+ ${corr.length?corr.map(c=>`<div class="correlationRow"><div>${c.k}</div><div class="correlationBar"><div class="correlationFill" style="width:${Math.abs(c.r)*100}%"></div></div><div>${c.r>=0?"+":""}${c.r.toFixed(2)}</div></div>`).join(""):'<div class="muted">Preencha recuperação em pelo menos 3 treinos para gerar correlações.</div>'}
+ </div>`})()}<div class="intelCard intelPriority">
+   <div class="intelCardTitle">Prioridades para melhorar</div>
+   ${pontos(insights.prioridades,"Mantenha sua estratégia atual.")}
+ </div>`;
+}
+
+
+function ensureExerciseFlags(){
+ (db.exercicios||[]).forEach(e=>{
+   if(typeof e.arquivado!=="boolean")e.arquivado=false;
+   if(!e.arquivadoEm)e.arquivadoEm="";
+ });
+ (db.sessoes||[]).forEach(s=>{
+   s.recuperacao=s.recuperacao||{};
+   if(s.recuperacao.notaTreino===undefined)s.recuperacao.notaTreino="";
+ });
+}
+function exerciseActive(e){return e && !e.arquivado}
+function arquivarExercicio(id,arquivar=true){
+ const e=exerciseById(id); if(!e)return;
+ e.arquivado=arquivar;
+ e.arquivadoEm=arquivar?new Date().toISOString():"";
+ save(); renderAll();
+}
+function hypertrophySetScore(set){
+ const reps=Number(set.reps)||0;
+ const rir=set.rir===""||set.rir==null?null:Number(set.rir);
+ let repScore=0;
+ if(reps>=8&&reps<=12)repScore=1;
+ else if(reps>=6&&reps<=15)repScore=.85;
+ else if(reps>=5&&reps<=20)repScore=.68;
+ else if(reps>=1&&reps<=30)repScore=.48;
+ let effort=1;
+ if(rir!==null&&!Number.isNaN(rir)){
+   if(rir<=3)effort=1;
+   else if(rir<=5)effort=.8;
+   else effort=.55;
+ }
+ return repScore*effort;
+}
+function hypertrophySessionScore(t){
+ if(!t?.sets?.length)return 0;
+ return media(t.sets.map(hypertrophySetScore))*100;
+}
+function historicalExerciseScore(t){
+ const hist=(db.treinos||[]).filter(x=>x.exercicioId===t.exercicioId&&new Date(x.data)<=new Date(t.data)).sort((a,b)=>new Date(a.data)-new Date(b.data));
+ const idx=hist.findIndex(x=>x.id===t.id);
+ const prev=hist.slice(0,idx);
+ if(!prev.length)return 50+hypertrophySessionScore(t)*.5;
+ const bestLoad=Math.max(...prev.map(maxPeso),0);
+ const bestVol=Math.max(...prev.map(totalVolume),0);
+ const best1=Math.max(...prev.map(bestSet1RM),0);
+ const loadComp=bestLoad?Math.min(1.25,maxPeso(t)/bestLoad):1;
+ const volComp=bestVol?Math.min(1.25,totalVolume(t)/bestVol):1;
+ const rmComp=best1?Math.min(1.25,bestSet1RM(t)/best1):1;
+ const hyp=hypertrophySessionScore(t)/100;
+ return Math.max(0,Math.min(100,(loadComp*.35+volComp*.25+rmComp*.20+hyp*.20)*80));
+}
+function historicalProgressSummary(exId){
+ const all=[...(db.treinos||[]).filter(t=>t.exercicioId===exId)].sort((a,b)=>new Date(a.data)-new Date(b.data));
+ if(all.length<2)return {trend:"Sem histórico suficiente",delta:0,score:0};
+ const recent=all.slice(-3);
+ const older=all.slice(0,-3);
+ const recentScore=media(recent.map(historicalExerciseScore));
+ const base=older.length?media(older.slice(-3).map(historicalExerciseScore)):historicalExerciseScore(all[0]);
+ const delta=base?((recentScore-base)/base)*100:0;
+ return {trend:delta>5?"Evoluindo":delta<-5?"Regredindo":"Estável",delta,score:recentScore};
+}
+function bestHistoricalWorkout(exId){
+ const all=(db.treinos||[]).filter(t=>t.exercicioId===exId);
+ if(!all.length)return null;
+ return [...all].sort((a,b)=>historicalExerciseScore(b)-historicalExerciseScore(a))[0];
+}
+function hypertrophyBadgeHtml(t){
+ const s=hypertrophySessionScore(t);
+ const cls=s>=80?"hypertrophyGood":s>=60?"hypertrophyMid":"hypertrophyLow";
+ const label=s>=80?"Faixa ótima":s>=60?"Boa faixa":"Fora da faixa principal";
+ return `<span class="hypertrophyBadge ${cls}">${label} · ${s.toFixed(0)}%</span>`;
+}
+function exerciseStagnation(exId){
+ const all=[...(db.treinos||[]).filter(t=>t.exercicioId===exId)].sort((a,b)=>new Date(a.data)-new Date(b.data));
+ if(all.length<4)return false;
+ const last=all.slice(-3), prev=all.slice(-6,-3);
+ if(!prev.length)return false;
+ const a=media(last.map(historicalExerciseScore));
+ const b=media(prev.map(historicalExerciseScore));
+ return a <= b*1.02;
+}
+function treinoPeriodizationStatus(grupoId){
+ const sessoes=(db.sessoes||[]).filter(s=>s.grupoId===grupoId).sort((a,b)=>new Date(a.data)-new Date(b.data));
+ const ativos=(db.exercicios||[]).filter(e=>e.grupoId===grupoId&&!e.arquivado);
+ if(!sessoes.length)return {weeks:0,stagnated:0,total:ativos.length,alert:false,message:"Sem histórico suficiente."};
+ const first=new Date(sessoes[Math.max(0,sessoes.length-12)].data);
+ const last=new Date(sessoes[sessoes.length-1].data);
+ const weeks=Math.max(1,Math.round((last-first)/(7*86400000)));
+ const stagnated=ativos.filter(e=>exerciseStagnation(e.id)).length;
+ const ratio=ativos.length?stagnated/ativos.length:0;
+ const alert=weeks>=8 || (weeks>=6 && ratio>=.5);
+ let message=alert
+   ? `Este bloco já tem cerca de ${weeks} semanas e ${stagnated}/${ativos.length} exercícios ativos estão sem progressão clara. Vale revisar a periodização.`
+   : `Bloco com cerca de ${weeks} semanas. ${stagnated}/${ativos.length} exercícios apresentam possível estagnação.`;
+ return {weeks,stagnated,total:ativos.length,alert,message};
+}
+function periodizationCardHtml(grupoId){
+ const st=treinoPeriodizationStatus(grupoId);
+ const pct=Math.min(100,st.weeks/8*100);
+ return `<div class="periodizationCard"><div class="periodizationTitle">${st.alert?"⚠ Revisar bloco de treino":"Periodização atual"}</div><div class="periodizationMeter"><div class="periodizationFill" style="width:${pct}%"></div></div><div class="periodizationAlert">${st.message}</div></div>`;
+}
+function recoveryValue(s,key){return s?.recuperacao?.[key]??""}
+function editarRecuperacaoSessao(id){
+ const s=(db.sessoes||[]).find(x=>x.id===id);if(!s)return;
+ const r=s.recuperacao||{};
+ const box=document.getElementById("recoveryEditor_"+id);if(!box)return;
+ box.innerHTML=`<div class="recoveryEditCard"><div class="title">Editar recuperação e nota do treino</div><div class="recoveryEditGrid">
+ <label>Sono<input id="edSono_${id}" type="number" min="0" max="10" value="${r.sono||""}"></label>
+ <label>Energia<input id="edEnergia_${id}" type="number" min="0" max="10" value="${r.energia||""}"></label>
+ <label>Estresse<input id="edEstresse_${id}" type="number" min="0" max="10" value="${r.estresse||""}"></label>
+ <label>Dor<input id="edDor_${id}" type="number" min="0" max="10" value="${r.dor||""}"></label>
+ <label>Nota pessoal<input id="edNota_${id}" type="number" min="0" max="10" value="${r.notaTreino||""}"></label>
+ </div><div class="recoveryEditActions"><button onclick="salvarRecuperacaoSessao('${id}')">Salvar</button><button class="secondary" onclick="document.getElementById('recoveryEditor_${id}').innerHTML=''">Cancelar</button></div></div>`;
+}
+function salvarRecuperacaoSessao(id){
+ const s=(db.sessoes||[]).find(x=>x.id===id);if(!s)return;
+ s.recuperacao=s.recuperacao||{};
+ s.recuperacao.sono=document.getElementById("edSono_"+id)?.value||"";
+ s.recuperacao.energia=document.getElementById("edEnergia_"+id)?.value||"";
+ s.recuperacao.estresse=document.getElementById("edEstresse_"+id)?.value||"";
+ s.recuperacao.dor=document.getElementById("edDor_"+id)?.value||"";
+ s.recuperacao.notaTreino=document.getElementById("edNota_"+id)?.value||"";
+ save();renderAll();
+}
+function cardRecuperacaoSessao(s){
+ const r=s.recuperacao||{};
+ return `<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><div class="title">Recuperação e percepção</div><button class="secondary small" onclick="editarRecuperacaoSessao('${s.id}')">Editar</button></div>
+ <div class="recoveryDashboardGrid" style="margin-top:10px">
+ ${[["Sono",r.sono],["Energia",r.energia],["Estresse",r.estresse],["Dor",r.dor],["Nota do treino",r.notaTreino]].map(([k,v])=>`<div class="recoveryMetricCard"><div class="v">${v!==""&&v!=null?v:"—"}</div><div class="k">${k} / 10</div></div>`).join("")}
+ </div><div id="recoveryEditor_${s.id}"></div></div>`;
+}
+function recoveryDashboardData(key){
+ const ss=(db.sessoes||[]).filter(s=>monthKeyFromDate(s.data)===key);
+ const vals={sono:[],energia:[],estresse:[],dor:[],notaTreino:[]};
+ ss.forEach(s=>Object.keys(vals).forEach(k=>{const v=Number(s.recuperacao?.[k]);if(Number.isFinite(v))vals[k].push(v)}));
+ const avg={};Object.keys(vals).forEach(k=>avg[k]=vals[k].length?media(vals[k]):null);
+ return {vals,avg,ss};
+}
+function correlationSimple(xs,ys){
+ const pairs=xs.map((x,i)=>[x,ys[i]]).filter(([a,b])=>Number.isFinite(a)&&Number.isFinite(b));
+ if(pairs.length<3)return null;
+ const ax=media(pairs.map(p=>p[0])),ay=media(pairs.map(p=>p[1]));
+ let num=0,dx=0,dy=0;
+ pairs.forEach(([x,y])=>{num+=(x-ax)*(y-ay);dx+=(x-ax)**2;dy+=(y-ay)**2});
+ return dx&&dy?num/Math.sqrt(dx*dy):null;
+}
+function correlationsRecoveryPerformance(key){
+ const ss=(db.sessoes||[]).filter(s=>monthKeyFromDate(s.data)===key);
+ const perf=ss.map(s=>{const ts=sessaoTreinos(s);return ts.length?media(ts.map(historicalExerciseScore)):null});
+ const out=[];
+ ["sono","energia","dor","estresse","notaTreino"].forEach(k=>{
+   const xs=ss.map(s=>{const v=Number(s.recuperacao?.[k]);return Number.isFinite(v)?v:null});
+   const r=correlationSimple(xs,perf);if(r!==null)out.push({k,r});
+ });
+ return out;
+}
+
+
+function renderArquivados(){
+ const box=document.getElementById("exerciciosArquivadosPanel");if(!box)return;
+ const arq=(db.exercicios||[]).filter(e=>e.arquivado);
+ box.innerHTML=arq.length?arq.map(e=>`<div class="exercise"><b>${e.nome}</b><br><span class="muted">${e.musculo||""}</span><div style="margin-top:8px"><button class="secondary" onclick="arquivarExercicio('${e.id}',false)">Reativar</button></div></div>`).join(""):'<div class="emptySmall">Nenhum exercício arquivado.</div>';
+}
+function renderAll(){ensureExerciseFlags();renderArquivados();
  safeCall(renderSelects,"selects");
  safeCall(renderResumo,"resumo");
  safeCall(renderGrupos,"grupos");
@@ -1713,6 +2225,7 @@ function renderAll(){
  safeCall(renderExercicios,"exercicios");
  safeCall(renderHistoricoNovo,"historico");
  safeCall(renderResumoData,"resumoData");
+ safeCall(renderRelatorioMensalInteligente,"relatorioMensal");
  safeCall(renderTimer,"timer");
 }
 loadActive();preencherSelectsHistoricoNovo();renderAll();
