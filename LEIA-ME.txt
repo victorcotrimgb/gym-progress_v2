@@ -1,14 +1,1 @@
-GYM PROGRESS V43
-
-Novidades:
-- Arquivar/reativar exercícios sem perder histórico.
-- Exercícios arquivados saem da rotina atual.
-- Alerta de revisão de periodização por tempo (6–8 semanas) e estagnação.
-- Nota pessoal do treino (0–10).
-- Recuperação editável após treino finalizado.
-- Dashboard de sono, energia, dor, estresse e nota pessoal.
-- Correlação recuperação × desempenho.
-- Calendário usa sessões e registros reais de treino como fallback.
-- Melhor treino do histórico expansível.
-- Progressão de cada exercício usa TODO o histórico.
-- Hipertrofia: 8–12 reps como faixa principal, mas 5–30 reps ainda contam conforme proximidade da falha.
+V44: melhor treino expansível na tela de treino, com séries, score, hipertrofia e comparação Melhor vs Último.
