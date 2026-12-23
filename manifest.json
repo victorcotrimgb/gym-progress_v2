@@ -3,8 +3,8 @@
   "short_name": "Gym Progress",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#080d0d",
-  "theme_color": "#080d0d",
+  "background_color": "#0B100E",
+  "theme_color": "#0B100E",
   "icons": [
     {
       "src": "icon-192.png",
@@ -18,5 +18,7 @@
       "type": "image/png",
       "purpose": "any"
     }
-  ]
+  ],
+  "scope": "./",
+  "id": "./"
 }

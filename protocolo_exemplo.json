@@ -1,0 +1,14 @@
+{
+  "tipo": "gym-progress-protocolo",
+  "versao": 1,
+  "protocolo": {
+    "id": "exemplo-esteira-inclinada",
+    "nome": "Esteira inclinada - exemplo editável",
+    "modalidade": "Esteira",
+    "etapas": [
+      {"nome": "Aquecimento", "minutos": 5, "velocidade": 4.5, "inclinacao": 0},
+      {"nome": "Caminhada", "minutos": 10, "velocidade": 5.5, "inclinacao": 5},
+      {"nome": "Desaceleração", "minutos": 5, "velocidade": 4, "inclinacao": 0}
+    ]
+  }
+}

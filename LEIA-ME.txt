@@ -1,1 +1,2 @@
-V44: melhor treino expansível na tela de treino, com séries, score, hipertrofia e comparação Melhor vs Último.
+Gym Progress V53.1
+Extraia os arquivos na raiz do mesmo site HTTPS (GitHub Pages). Faça backup JSON antes de atualizar. Abra online uma vez para preparar o cache offline. No Chrome Android, menu > Instalar aplicativo.
