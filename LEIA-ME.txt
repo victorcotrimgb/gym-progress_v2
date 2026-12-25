@@ -1,2 +1,2 @@
-Gym Progress V53.1
-Extraia os arquivos na raiz do mesmo site HTTPS (GitHub Pages). Faça backup JSON antes de atualizar. Abra online uma vez para preparar o cache offline. No Chrome Android, menu > Instalar aplicativo.
+Gym Progress v55
+Mantenha o mesmo endereço do GitHub Pages e substitua todos os arquivos. Exporte um backup completo antes de atualizar. A chave de armazenamento foi mantida.
