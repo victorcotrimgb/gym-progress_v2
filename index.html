@@ -531,7 +531,80 @@ button.day{padding:0!important;min-width:0!important}.gp51adjust{grid-template-c
 .gp54SectionTabs button{white-space:normal;line-height:1.2;min-width:0}.gp54ExStatus{white-space:nowrap;font-size:11px;flex:none}.gp54ExContent{min-width:0}
 .gp55Dialog{max-height:85vh;overflow:auto}.gp55Dialog label{display:block}.gp55Dialog button{margin-top:7px}
 @media(max-width:360px){.gp55Progress,.gp55Comparison{padding:8px}.gp55CompareRow{gap:3px;font-size:10px;grid-template-columns:15px minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}.gp55ReportRow{grid-template-columns:repeat(4,minmax(0,1fr))}.gp54ExStatus{font-size:10px}.gp55ProgressHead button{padding:7px 5px;font-size:10px}}
-</style></head>
+</style><style>
+/* V55.1 map: distinct load and selection states, compact symmetric diagram. */
+.gp551MapCard{--gp551-body:#2c3c35;--gp551-line:#5b7266;--gp551-neutral:#35473e;--gp551-heat1:#386458;--gp551-heat2:#3c8e7a;--gp551-heat3:#45b29a;--gp551-heat4:#5bd5b9;--gp551-selection:#e2fff1}
+:root[data-theme="light"] .gp551MapCard,body[data-theme="light"] .gp551MapCard{--gp551-body:#e0e8e2;--gp551-line:#9aada2;--gp551-neutral:#cddbd1;--gp551-heat1:#b3ddd0;--gp551-heat2:#73bba5;--gp551-heat3:#389e84;--gp551-heat4:#187761;--gp551-selection:#174f40}
+.gp551MapMeta{display:flex;justify-content:space-between;align-items:center;gap:6px;color:var(--muted);font-size:12px;margin:6px 0 12px}
+.gp551MapMeta b{font-size:11px;color:var(--text);font-weight:600;text-align:right}
+.gp55MapGrid{gap:8px;margin:0 0 13px;align-items:stretch}
+.gp55MapGrid>div{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 4px 7px;min-width:0;border-radius:12px}
+.gp55BodyMap{display:block;width:100%;height:clamp(190px,60vw,255px);max-height:none;overflow:visible;flex:none}
+.gp55MapGrid small{font-size:11px;margin-top:3px}
+.gp55Body{fill:var(--gp551-body);stroke:var(--gp551-line);stroke-width:1.1;stroke-linejoin:round}
+.gp551Guide{stroke:var(--gp551-line);stroke-width:.7;fill:none;stroke-linecap:round;pointer-events:none}
+.gp551Level0{--gp551-region:var(--gp551-neutral)}.gp551Level1{--gp551-region:var(--gp551-heat1)}.gp551Level2{--gp551-region:var(--gp551-heat2)}.gp551Level3{--gp551-region:var(--gp551-heat3)}.gp551Level4{--gp551-region:var(--gp551-heat4)}
+.gp55Region{fill:var(--gp551-region);fill-opacity:1;stroke:var(--gp551-line);stroke-width:.75;stroke-linejoin:round;stroke-linecap:round;cursor:pointer;outline:none;touch-action:manipulation}
+.gp55Region path{fill:var(--gp551-region);stroke:inherit;stroke-width:inherit;pointer-events:all}
+.gp55Region.selected,.gp55Region:focus-visible{fill-opacity:1;stroke:var(--gp551-selection);stroke-width:1.8}
+.gp55Region.selected path,.gp55Region:focus-visible path{fill:var(--gp551-region)!important}
+.gp551LegendTitle{font-size:10px;color:var(--muted);margin-bottom:5px}
+.gp55MapLegend{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:0 0 14px;text-align:center}
+.gp551LegendItem{display:flex;flex-direction:column;gap:4px;align-items:center;min-width:0}
+.gp55MapLegend .gp551LegendItem i{display:block;width:100%;height:7px;min-height:7px;max-width:none;flex:none;background:var(--gp551-region);border:1px solid var(--gp551-line);border-radius:4px}
+.gp55MapLegend .gp551LegendItem small{font-size:10px;color:var(--muted);white-space:nowrap}
+.gp551MapSelect{display:block;color:var(--muted);font-size:13px}
+.gp551MapSelect select{display:block;width:100%;min-height:42px!important;background:var(--surface2)!important;color:var(--text)!important;border:1px solid var(--stroke)!important;font-size:14px!important;color-scheme:dark}
+:root[data-theme="light"] .gp551MapSelect select,body[data-theme="light"] .gp551MapSelect select{color-scheme:light}
+.gp551MapHint,.gp551MapFoot{font-size:11px;line-height:1.4}
+.gp551MapFoot{display:block;margin-top:8px}
+.gp55MapInfo{margin:9px 0}
+</style><style>
+/* Calendar palette is semantic and identical across light/dark mode. */
+:root{--gp56Train:#087653;--gp56Cardio:#ffc04d;--gp56Rest:#2167b4;--gp56Fail:#b83549;--gp56Plan:#b29a62}
+.calendar .day{min-width:0;min-height:54px!important;aspect-ratio:1/1.15!important;padding:3px 1px!important;gap:2px!important;justify-content:center;line-height:1;box-shadow:none!important;font-weight:800}
+.calendar .day .gp56CalNumber{font-size:13px;font-variant-numeric:tabular-nums}
+.calendar .day .letter{display:block;max-width:100%;font-size:12px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:850;line-height:1.04}
+.calendar .day .letter.long{font-size:10px!important}
+.calendar .day.done{background:var(--gp56Train)!important;color:#fff!important;border:1px solid #48d3a4!important}
+.calendar .day.cardio{background:var(--gp56Cardio)!important;color:#2d1a00!important;border:1px solid #ffe29f!important}
+.calendar .day.rest{background:var(--gp56Rest)!important;color:#fff!important;border:1px solid #79bdff!important}
+.calendar .day.fail{background:var(--gp56Fail)!important;color:#fff!important;border:1px solid #ff8693!important}
+.calendar .day.plan{background:var(--surface2)!important;border:1px dashed var(--gp56Plan)!important;color:var(--text)!important}
+.calendar .day.gp56Both{border-color:#ffc04d!important}
+.gp56CalCardio{display:block;background:var(--gp56Cardio);color:#2d1a00;font-size:9px;line-height:1;padding:2px 3px;border-radius:3px;max-width:100%;font-weight:900}
+.calendar .day.today{outline:2px solid var(--accent);outline-offset:1px}
+.calendarLegend{font-size:11px!important;gap:7px 10px!important;margin:12px 0}
+.calendarLegend span,.weekLegend span{display:inline-flex;align-items:center;white-space:nowrap;gap:3px}
+.calendarLegend .dot,.weekLegendDot{width:10px;height:10px;flex-shrink:0;margin-right:2px}
+.doneDot,.weekLegendDot.train{background:var(--gp56Train)!important;border:1px solid #48d3a4}
+.cardioDot,.weekLegendDot.cardio{background:var(--gp56Cardio)!important}
+.restDot,.weekLegendDot.rest{background:var(--gp56Rest)!important}
+.failDot,.weekLegendDot.fail{background:var(--gp56Fail)!important}
+.gp56BothDot{background:linear-gradient(135deg,var(--gp56Train) 50%,var(--gp56Cardio) 50%)!important}
+.gp56PlanDot{background:transparent!important;border:1px dashed var(--gp56Plan)}
+.weekDayCard.train .weekStatusCircle,:root[data-theme=light] .weekDayCard.train .weekStatusCircle{background:var(--gp56Train)!important;color:white!important;border-color:#48d3a4!important}
+.weekDayCard.cardio .weekStatusCircle,:root[data-theme=light] .weekDayCard.cardio .weekStatusCircle{background:var(--gp56Cardio)!important;color:#2d1a00!important;border-color:var(--gp56Cardio)!important}
+.weekDayCard.rest .weekStatusCircle,:root[data-theme=light] .weekDayCard.rest .weekStatusCircle{background:var(--gp56Rest)!important;color:white!important;border-color:#79bdff!important}
+.weekDayCard.fail .weekStatusCircle,:root[data-theme=light] .weekDayCard.fail .weekStatusCircle{background:var(--gp56Fail)!important;color:white!important;border-color:#ff8693!important}
+.weekDayCard.gp56Both .weekStatusCircle{box-shadow:0 0 0 2px var(--gp56Cardio)!important}
+.weekDayCard .gp56WeekCardio{color:#2d1a00;background:var(--gp56Cardio);border-radius:3px;font-size:9px;line-height:1;padding:2px;font-weight:900;display:inline-block;margin-top:2px}
+.weekDayCard{min-height:103px!important}
+.gp56HistoryPicker{display:grid;gap:6px;margin-top:10px}
+.gp56SessionHeader{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.gp56SessionHeader>div{flex:1;min-width:150px}
+.gp56DeleteButton{width:100%;margin-top:10px;background:transparent!important;color:#f88090!important;border:1px solid #bb5362!important}
+:root[data-theme=light] .gp56DeleteButton{color:#a92940!important;border-color:#b83549!important}
+.gp56DeletePreview,.gp56DayBlock{display:grid;gap:8px;background:var(--surface2);border:1px solid var(--stroke);padding:12px;border-radius:12px;overflow-wrap:anywhere}
+.gp56DeletePreview span{color:var(--muted);font-size:13px}
+.gp56DeleteWarning{color:var(--muted);font-size:13px}
+.gp56DaySummary{font-weight:850;margin:0 0 4px;color:var(--accent)}
+.gp56DaySession{text-align:left!important;display:flex;flex-direction:column;gap:4px;align-items:flex-start!important;height:auto!important}
+.gp56DaySession small{font-weight:500;color:var(--muted)}
+.gp56CardioRow{display:flex;justify-content:space-between;gap:8px;font-size:13px;align-items:center}
+@media(max-width:360px){.calendar .day{min-height:49px!important}.calendar .day .letter.long{font-size:9px!important}.calendar .day .gp56CalNumber{font-size:12px}.gp56CalCardio{font-size:8px;padding:2px}.calendarLegend{font-size:10px!important}}
+</style>
+</head>
 <body>
 <header class="appHeader">
       <div class="brandLockup">
@@ -559,7 +632,7 @@ button.day{padding:0!important;min-width:0!important}.gp51adjust{grid-template-c
       <span><i class="weekLegendDot cardio"></i>Cardio</span>
       <span><i class="weekLegendDot rest"></i>Descanso</span>
       <span><i class="weekLegendDot fail"></i>Falha</span>
-      <span><i class="weekLegendDot empty"></i>Sem registro</span>
+      <span><i class="weekLegendDot gp56BothDot"></i>Treino + cardio</span><span><i class="weekLegendDot empty"></i>Sem registro</span>
     </div>
   </div>
 
@@ -594,7 +667,7 @@ button.day{padding:0!important;min-width:0!important}.gp51adjust{grid-template-c
   <div class="modernCard calendarPanel">
     <div class="calendarNav"><button class="iconButton" onclick="mudarMes(-1)">‹</button><div id="calendarTitle" class="calendarMonthTitle"></div><button class="iconButton" onclick="mudarMes(1)">›</button></div>
     <div class="calendar" id="calendar"></div>
-    <div class="calendarLegend"><span><i class="dot doneDot"></i>Treino</span><span><i class="dot cardioDot"></i>Cardio</span><span><i class="dot restDot"></i>Descanso</span><span><i class="dot failDot"></i>Falha</span></div>
+    <div class="calendarLegend"><span><i class="dot doneDot"></i>Treino</span><span><i class="dot cardioDot"></i>Cardio</span><span><i class="dot restDot"></i>Descanso</span><span><i class="dot failDot"></i>Falha</span><span><i class="dot gp56BothDot"></i>Treino + cardio</span><span><i class="dot gp56PlanDot"></i>Planejado</span></div>
     <details class="modernDetails">
       <summary>Planejar ou editar um dia</summary>
       <div class="formStack">
@@ -606,9 +679,9 @@ button.day{padding:0!important;min-width:0!important}.gp51adjust{grid-template-c
       <hr class="softDivider">
       <div class="formStack">
         <input id="dataMarcacao" type="date">
-        <select id="tipoMarcacao"><option value="treino">Treino manual</option><option value="cardio">Cardio</option><option value="descanso">Descanso</option><option value="falha">Falha</option></select>
+        <select id="tipoMarcacao"><option value="treino">Treino manual</option><option value="cardio">Cardio</option><option value="treinoCardio">Treino + cardio</option><option value="descanso">Descanso</option><option value="falha">Falha</option></select>
         <select id="grupoMarcacao"></select>
-        <div class="grid"><button onclick="marcarDataEscolhida()">Salvar dia</button><button class="danger" onclick="limparDataEscolhida()">Limpar</button></div>
+        <small class="muted">Treino e cardio podem coexistir. Remover marcação afeta apenas o registro manual selecionado.</small><div class="grid"><button onclick="marcarDataEscolhida()">Salvar dia</button><button class="danger" onclick="limparDataEscolhida()">Remover marcação</button></div>
       </div>
     </details>
   </div>
@@ -666,7 +739,7 @@ button.day{padding:0!important;min-width:0!important}.gp51adjust{grid-template-c
         <div id="listaCompletaHistoricoExercicios" class="historyExerciseList"></div>
       </details>
     </div>
-<div id="histSessionControls" class="hidden"><select id="grupoHistoricoSessao" onchange="renderHistoricoNovo()"></select><div style="height:8px"></div><input id="dataHistoricoSessao" type="date" onchange="renderHistoricoNovo()"></div></div><div id="historicoNovoConteudo"></div></section>
+<div id="histSessionControls" class="hidden"><label>Treino<select id="grupoHistoricoSessao" onchange="gp56HistoryChange('group')"></select></label><div style="height:8px"></div><label>Data<input id="dataHistoricoSessao" type="date" onchange="gp56HistoryChange('date')"></label><label class="gp56HistoryPicker">Sessão registrada<select id="gp56HistorySession" onchange="gp56ChooseSession(this.value)"></select></label></div></div><div id="historicoNovoConteudo"></div></section>
 <section id="view-sessoes" class="hidden"><div class="gp54SectionTabs"><button id="gp54Tab-dia" class="active" onclick="gp54SetAnalysis('dia')">Treino do dia</button><button id="gp54Tab-evolucao" onclick="gp54SetAnalysis('evolucao')">Evolução</button><button id="gp54Tab-mensal" onclick="gp54SetAnalysis('mensal')">Mensal</button><button id="gp54Tab-semanal" onclick="gp54SetAnalysis('semanal')">Semanal</button><button id="gp54Tab-musculos" onclick="gp54SetAnalysis('musculos')">Mapa muscular</button><button id="gp54Tab-ciclos" onclick="gp54SetAnalysis('ciclos')">Ciclos</button></div><div id="gp54Analysis-dia">
   <div class="card">
     <div class="title">Resumo final do treino</div>
@@ -942,7 +1015,7 @@ function migrate(o){
  // Se existe treino registrado numa data, remove marcações antigas de descanso/cardio/falha
  // naquela mesma data para não esconder o treino no calendário.
  let diasComTreino=new Set(o.treinos.map(t=>(t.data||"").slice(0,10)));
- o.marcacoes=o.marcacoes.filter(m=>!diasComTreino.has(m.data));
+ o.marcacoes=o.marcacoes.filter(m=>!diasComTreino.has(m.data)||["cardio","card","ca","treino"].includes(String(m.tipo).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")));
 
  o.marcacoes=o.marcacoes.map(m=>({
    id:m.id||uid(),
@@ -1003,7 +1076,7 @@ function bests(exId){const all=treinos(exId);if(!all.length)return{};return{best
 function sessaoTreinos(s){return [...new Set(s.treinoIds)].map(id=>db.treinos.find(t=>t.id===id)).filter(Boolean)}function sessaoVolume(s){return sessaoTreinos(s).reduce((a,t)=>a+totalVolume(t),0)}
 function renderVolumeMusculos(){let box=document.getElementById("volumeMusculos");if(!box)return;let cutoff=new Date();cutoff.setDate(cutoff.getDate()-7);let map={};db.treinos.filter(t=>new Date(t.data)>=cutoff).forEach(t=>{let ex=exerciseById(t.exercicioId);let m=(ex?.musculo||groupById(ex?.grupoId)?.nome||"Sem músculo").trim();map[m]=(map[m]||0)+totalVolume(t)});let items=Object.entries(map).sort((a,b)=>b[1]-a[1]);box.innerHTML=items.length?items.map(([m,v])=>`<div class="exercise"><b>${m}</b><br><span class="muted">Volume 7 dias: ${v.toFixed(0)}</span></div>`).join(""):'<div class="empty">Sem volume nos últimos 7 dias.</div>'}
 
-function mudarMes(delta){calendarMonth.setMonth(calendarMonth.getMonth()+delta);renderAll()}
+function mudarMes(delta){calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()+delta,1);renderAll()}
 function localDateKey(date){
  let y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,"0"),d=String(date.getDate()).padStart(2,"0");
  return `${y}-${m}-${d}`;
@@ -1930,7 +2003,7 @@ function renderResumoData(){
 
 let novoHistoryMode="exercicio",novoHistoryMetric="volume",sessionHistoryMetric="volume",selectedHistoryExerciseId="";
 function setNovoHistoryMode(mode){novoHistoryMode=mode;document.getElementById('histModeExBtn')?.classList.toggle('activeMode',mode==='exercicio');document.getElementById('histModeSessBtn')?.classList.toggle('activeMode',mode==='sessao');document.getElementById('histModeExBtn')?.classList.toggle('secondary',mode!=='exercicio');document.getElementById('histModeSessBtn')?.classList.toggle('secondary',mode!=='sessao');document.getElementById('histExerciseControls')?.classList.toggle('hidden',mode!=='exercicio');document.getElementById('histSessionControls')?.classList.toggle('hidden',mode!=='sessao');renderHistoricoNovo()}
-function preencherSelectsHistoricoNovo(){let ex=document.getElementById('exercicioHistoricoNovo');if(ex){let list=[...db.exercicios].sort((a,b)=>(a.musculo||'').localeCompare(b.musculo||'')||a.nome.localeCompare(b.nome));ex.innerHTML='<option value="">Visão geral de todos os exercícios</option>'+list.map(e=>`<option value="${e.id}">${e.musculo?e.musculo+' · ':''}${e.nome}</option>`).join('');if(selectedHistoryExerciseId&&list.some(e=>e.id===selectedHistoryExerciseId))ex.value=selectedHistoryExerciseId;else if(!selectedHistoryExerciseId)ex.value=''}let gs=document.getElementById('grupoHistoricoSessao');if(gs){let c=gs.value;gs.innerHTML='<option value="">Todos os treinos</option>'+db.grupos.map(g=>`<option value="${g.id}">${g.letra} - ${g.nome}</option>`).join('');if(c)gs.value=c}let d=document.getElementById('dataHistoricoSessao');if(d&&!d.value){let s=[...db.sessoes].sort((a,b)=>new Date(b.data)-new Date(a.data))[0];d.value=s?(s.data||'').slice(0,10):new Date().toISOString().slice(0,10)}}
+function preencherSelectsHistoricoNovo(){let ex=document.getElementById('exercicioHistoricoNovo');if(ex){let list=[...db.exercicios].sort((a,b)=>(a.musculo||'').localeCompare(b.musculo||'')||a.nome.localeCompare(b.nome));ex.innerHTML='<option value="">Visão geral de todos os exercícios</option>'+list.map(e=>`<option value="${e.id}">${e.musculo?e.musculo+' · ':''}${e.nome}</option>`).join('');if(selectedHistoryExerciseId&&list.some(e=>e.id===selectedHistoryExerciseId))ex.value=selectedHistoryExerciseId;else if(!selectedHistoryExerciseId)ex.value=''}let gs=document.getElementById('grupoHistoricoSessao');if(gs){let c=gs.value;gs.innerHTML='<option value="">Todos os treinos</option>'+db.grupos.map(g=>`<option value="${g.id}">${g.letra} - ${g.nome}</option>`).join('');if(c)gs.value=c}let d=document.getElementById('dataHistoricoSessao');if(d&&!d.value){let s=[...db.sessoes].sort((a,b)=>new Date(b.data)-new Date(a.data))[0];d.value=s?dataLocalRegistro(s.data):gp54Today()}}
 
 function resumoBaseHistorico(){
  return {
@@ -2014,7 +2087,7 @@ function renderHistoricoExercicioNovo(){let box=document.getElementById('histori
 function sessMetric(s,m){if(m==='duracao')return Number(s.duracaoMin)||0;if(m==='series')return sessaoTreinos(s).reduce((a,t)=>a+t.sets.length,0);if(m==='exercicios')return sessaoTreinos(s).length;return sessaoVolume(s)}
 function sessLabel(m){return({volume:'Volume',duracao:'Duração',series:'Séries',exercicios:'Exercícios'})[m]||'Volume'}
 function sessFmt(v,m){return m==='volume'?v.toFixed(0)+' kg':m==='duracao'?v.toFixed(0)+' min':v.toFixed(0)}
-function renderHistoricoSessaoNovo(){let box=document.getElementById('historicoNovoConteudo'),gid=document.getElementById('grupoHistoricoSessao')?.value||'',date=document.getElementById('dataHistoricoSessao')?.value||'',list=[...db.sessoes].filter(s=>!gid||s.grupoId===gid).sort((a,b)=>new Date(a.data)-new Date(b.data));if(!list.length){box.innerHTML='<div class="card empty">Nenhuma sessão encontrada.</div>';return}let s=list.find(x=>dataLocalRegistro(x.data)===date)||list[list.length-1],g=groupById(s.grupoId),ts=sessaoTreinos(s),series=ts.reduce((a,t)=>a+t.sets.length,0),vol=sessaoVolume(s),mus={};ts.forEach(t=>{let e=exerciseById(t.exercicioId),m=(e?.musculo||'Sem músculo').split(/[,;/]+/)[0].trim();(mus[m]||(mus[m]=[])).push(t)});let prev=list.filter(x=>new Date(x.data)<new Date(s.data)).slice(-1)[0];box.innerHTML=`<div class="card historyHero"><div class="title">${g?.letra||''} ${g?.nome||'Treino'} — ${fmtDate(s.data)}</div></div><div class="card"><div class="title">Dados da sessão</div><div class="historyStats"><div class="historyStat"><div class="k">Volume</div><div class="v">${vol.toFixed(0)} kg</div></div><div class="historyStat"><div class="k">Duração</div><div class="v">${s.duracaoMin||0} min</div></div><div class="historyStat"><div class="k">Exercícios</div><div class="v">${ts.length}</div></div><div class="historyStat"><div class="k">Séries</div><div class="v">${series}</div></div></div>${s.comentario?`<div class="note">📝 ${s.comentario}</div>`:''}</div><div class="card"><div class="chartLegend"><div><div class="title">Evolução das sessões</div><div class="muted">${gid?'Treino selecionado':'Todos os treinos'}</div></div><b>${sessLabel(sessionHistoryMetric)}</b></div><div class="metricChips">${['volume','duracao','series','exercicios'].map(m=>`<button class="${sessionHistoryMetric===m?'activeMetric':''}" onclick="sessionHistoryMetric='${m}';renderHistoricoNovo()">${sessLabel(m)}</button>`).join('')}</div><div class="chartWrap"><canvas id="historySessionChart"></canvas></div></div><div class="card"><div class="title">Dias treinados</div><div class="historyScroller">${[...list].reverse().map(x=>{let gg=groupById(x.grupoId),st=sessaoTreinos(x);return`<div class="timelineCard ${x.id===s.id?'best':''}" onclick="document.getElementById('dataHistoricoSessao').value='${(x.data||'').slice(0,10)}';renderHistoricoNovo()"><div class="date">${fmtDate(x.data)}</div><div class="mini">${gg?.letra||''} ${gg?.nome||'Treino'}</div><div class="mini">${st.length} exercícios · ${st.reduce((a,t)=>a+t.sets.length,0)} séries</div><div class="mini">Volume ${sessaoVolume(x).toFixed(0)} kg</div></div>`}).join('')}</div></div><div class="card"><div class="title">Exercícios por músculo</div>${Object.entries(mus).map(([m,items])=>`<div class="muscleSummary"><div class="title">${m}</div>${items.map((t,i)=>`<div class="exercise"><b>${i+1}. ${exerciseName(t.exercicioId)}</b><br><span class="muted">${t.sets.length} séries · ${maxPeso(t)} kg máx. · volume ${totalVolume(t).toFixed(0)} kg</span><details><summary>Ver séries</summary>${setsTable(t)}</details></div>`).join('')}</div>`).join('')}</div><div class="card"><div class="title">Comparação com sessão anterior</div>${prev?`<div class="sessionCompare"><div class="historyStat"><div class="k">${fmtDate(prev.data)}</div><div class="v">${sessaoVolume(prev).toFixed(0)} kg</div></div><div class="historyStat"><div class="k">${fmtDate(s.data)}</div><div class="v">${vol.toFixed(0)} kg</div></div></div>`:'<div class="muted">Sem sessão anterior.</div>'}</div>`;setTimeout(()=>drawHistChart('historySessionChart',list,sessionHistoryMetric,(x,m)=>sessMetric(x,m)),0)}
+function renderHistoricoSessaoNovo(){let box=document.getElementById('historicoNovoConteudo'),gid=document.getElementById('grupoHistoricoSessao')?.value||'',date=document.getElementById('dataHistoricoSessao')?.value||'',list=[...db.sessoes].filter(s=>s.id!==sessao?.id&&(!gid||s.grupoId===gid)).sort((a,b)=>new Date(a.data)-new Date(b.data));let s=list.find(x=>x.id===gp56HistoryId&&dataLocalRegistro(x.data)===date)||list.filter(x=>dataLocalRegistro(x.data)===date).at(-1);gp56HistorySelector(list,s);if(!s){gp56HistoryId='';box.innerHTML='<div class="card empty">'+(list.length?'Nenhuma sessão nesta data. Use o seletor de sessões acima.':'Nenhuma sessão encontrada.')+'</div>';return}gp56HistoryId=s.id;let g=groupById(s.grupoId),ts=sessaoTreinos(s),series=ts.reduce((a,t)=>a+t.sets.length,0),vol=sessaoVolume(s),mus={};ts.forEach(t=>{let e=exerciseById(t.exercicioId),m=(e?.musculo||'Sem músculo').split(/[,;/]+/)[0].trim();(mus[m]||(mus[m]=[])).push(t)});let prev=list.filter(x=>new Date(x.data)<new Date(s.data)).slice(-1)[0];box.innerHTML=`<div class="card historyHero"><div class="title">${gp55Esc(g?.letra||'')} ${gp55Esc(g?.nome||'Treino')}</div><div class="muted">${fmtDate(dataLocalRegistro(s.data)+'T12:00:00')}${gp56SessionTime(s)?' · '+gp56SessionTime(s):''}</div><button class="secondary gp56DeleteButton" onclick="gp56ConfirmDeletion(${gp55Arg(s.id)})">Excluir esta sessão</button></div><div class="card"><div class="title">Dados da sessão</div><div class="historyStats"><div class="historyStat"><div class="k">Volume</div><div class="v">${vol.toFixed(0)} kg</div></div><div class="historyStat"><div class="k">Duração</div><div class="v">${s.duracaoMin||0} min</div></div><div class="historyStat"><div class="k">Exercícios</div><div class="v">${ts.length}</div></div><div class="historyStat"><div class="k">Séries</div><div class="v">${series}</div></div></div>${s.comentario?`<div class="note">📝 ${s.comentario}</div>`:''}</div><div class="card"><div class="chartLegend"><div><div class="title">Evolução das sessões</div><div class="muted">${gid?'Treino selecionado':'Todos os treinos'}</div></div><b>${sessLabel(sessionHistoryMetric)}</b></div><div class="metricChips">${['volume','duracao','series','exercicios'].map(m=>`<button class="${sessionHistoryMetric===m?'activeMetric':''}" onclick="sessionHistoryMetric='${m}';renderHistoricoNovo()">${sessLabel(m)}</button>`).join('')}</div><div class="chartWrap"><canvas id="historySessionChart"></canvas></div></div><div class="card"><div class="title">Dias treinados</div><div class="historyScroller">${[...list].reverse().map(x=>{let gg=groupById(x.grupoId),st=sessaoTreinos(x);return`<div class="timelineCard ${x.id===s.id?'best':''}" onclick="gp56ChooseSession(${gp55Arg(x.id)})"><div class="date">${fmtDate(dataLocalRegistro(x.data)+'T12:00:00')} ${gp56SessionTime(x)}</div><div class="mini">${gg?.letra||''} ${gg?.nome||'Treino'}</div><div class="mini">${st.length} exercícios · ${st.reduce((a,t)=>a+t.sets.length,0)} séries</div><div class="mini">Volume ${sessaoVolume(x).toFixed(0)} kg</div></div>`}).join('')}</div></div><div class="card"><div class="title">Exercícios por músculo</div>${Object.entries(mus).map(([m,items])=>`<div class="muscleSummary"><div class="title">${m}</div>${items.map((t,i)=>`<div class="exercise"><b>${i+1}. ${exerciseName(t.exercicioId)}</b><br><span class="muted">${t.sets.length} séries · ${maxPeso(t)} kg máx. · volume ${totalVolume(t).toFixed(0)} kg</span><details><summary>Ver séries</summary>${setsTable(t)}</details></div>`).join('')}</div>`).join('')}</div><div class="card"><div class="title">Comparação com sessão anterior</div>${prev?`<div class="sessionCompare"><div class="historyStat"><div class="k">${fmtDate(prev.data)}</div><div class="v">${sessaoVolume(prev).toFixed(0)} kg</div></div><div class="historyStat"><div class="k">${fmtDate(s.data)}</div><div class="v">${vol.toFixed(0)} kg</div></div></div>`:'<div class="muted">Sem sessão anterior.</div>'}</div>`;setTimeout(()=>drawHistChart('historySessionChart',list,sessionHistoryMetric,(x,m)=>sessMetric(x,m)),0)}
 function renderHistoricoNovo(){preencherSelectsHistoricoNovo();renderListaCompletaHistorico();novoHistoryMode==='sessao'?renderHistoricoSessaoNovo():renderHistoricoExercicioNovo()}
 
 function flatRows(){let rows=[["Data","Sessao","Letra","Grupo","Comentario","Sono","Energia","Estresse","Dor","Ordem","Exercicio","Serie","Peso_kg","Repeticoes","RIR","Volume","RM_1_estimado","Tipo_serie","Ciclo","Academia","Equipamento"]];db.sessoes.forEach(s=>{let g=groupById(s.grupoId);sessaoTreinos(s).forEach((t,ord)=>{t.sets.forEach((set,i)=>rows.push([isoDate(s.data),s.id,g?.letra||"",g?.nome||"",s.comentario||"",s.recuperacao?.sono||"",s.recuperacao?.energia||"",s.recuperacao?.estresse||"",s.recuperacao?.dor||"",ord+1,exerciseName(t.exercicioId),i+1,String(set.peso).replace(".",","),set.reps,set.rir??"",setVolume(set).toFixed(0).replace(".",","),(set.peso*(1+set.reps/30)).toFixed(1).replace(".",","),GP55_TYPES[gp55Type(set)],gp55Cycles().find(c=>c.id===(t.ciclo55||s.ciclo55))?.name||"",gp54GymName(t.academia53),t.equip53||""]))})});return rows}
@@ -2056,20 +2129,11 @@ function deltaHtmlMensal(atual,anterior,sufixo=""){
  return `<div class="delta ${cls}">${seta} ${Math.abs(d).toFixed(0)}% vs. mês anterior${sufixo}</div>`;
 }
 function dadosDoMesInteligencia(key){
- const sessoes=(db.sessoes||[]).filter(s=>monthKeyFromDate(s.data)===key);
+ const sessoes=(db.sessoes||[]).filter(s=>s.id!==sessao?.id&&dataLocalRegistro(s.data).startsWith(key));
  const treinos=sessoes.flatMap(s=>sessaoTreinos(s));
- const marcacoes=(db.marcacoes||[]).filter(m=>String(m.data||"").slice(0,7)===key);
- const diasMusculacao=new Set(sessoes.map(s=>dataLocalRegistro(s.data)));
- const diasCardio=new Set();
- const diasTreinoManual=new Set();
-
- marcacoes.forEach(m=>{
-   const tipo=String(m.tipo||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
-   if(tipo==="cardio"||tipo==="card"||tipo==="ca"||tipo.includes("cardio"))diasCardio.add(m.data);
-   if(tipo==="treino")diasTreinoManual.add(m.data);
- });
-
- gpCardioData().sessoes.forEach(s=>{let d=dataLocalRegistro(s.data);if(d?.startsWith(key))diasCardio.add(d)});const diasAtivos=new Set([...diasMusculacao,...diasCardio,...diasTreinoManual,...[...gp54ActivityDates()].filter(d=>d.startsWith(key))]);
+ const diasAtivos=new Set([...gp54ActivityDates()].filter(d=>d.startsWith(key)));
+ const diasMusculacao=new Set(),diasCardio=new Set(),diasTreinoManual=new Set();
+ for(const date of diasAtivos){const o=gp54Status(date);if(o.training)diasMusculacao.add(date);if(o.cardio)diasCardio.add(date);if(o.manualTraining.length)diasTreinoManual.add(date)}
  const volume=treinos.reduce((a,t)=>a+totalVolume(t),0);
  const series=treinos.reduce((a,t)=>a+(t.sets?.length||0),0);
  const duracao=sessoes.reduce((a,s)=>a+(Number(s.duracaoMin)||0),0);
@@ -2170,7 +2234,7 @@ function renderRelatorioMensalInteligente(){
  const anterior=dadosDoMesInteligencia(previousMonthKey(input.value));
  const insights=gerarInsightsMensais(atual,anterior);
 
- if(!atual.sessoes.length && !atual.diasCardio.size && !atual.diasTreinoManual.size){
+ if(!atual.diasAtivos.size){
    box.innerHTML='<div class="intelCard monthlyEmpty">Ainda não há atividades registradas neste mês.</div>';
    return;
  }
@@ -2178,8 +2242,8 @@ function renderRelatorioMensalInteligente(){
  const dias=atual.diasAtivos.size;
  const treinoDias=atual.diasMusculacao.size;
  const cardioDias=atual.diasCardio.size;
- const avgVol=treinoDias?atual.volume/treinoDias:0;
- const avgDur=treinoDias?atual.duracao/treinoDias:0;
+ const avgVol=atual.sessoes.length?atual.volume/atual.sessoes.length:0;
+ const avgDur=atual.sessoes.length?atual.duracao/atual.sessoes.length:0;
 
  let score=0;
  score+=Math.min(35,dias*2);
@@ -2213,7 +2277,7 @@ function renderRelatorioMensalInteligente(){
      <div class="monthlyMetric"><div class="v">${(atual.volume/1000).toFixed(1)} t</div><div class="k">volume total</div>${deltaHtmlMensal(atual.volume,anterior.volume)}</div>
      <div class="monthlyMetric"><div class="v">${atual.recordes}</div><div class="k">recordes</div>${deltaHtmlMensal(atual.recordes,anterior.recordes)}</div>
      <div class="monthlyMetric"><div class="v">${atual.series}</div><div class="k">séries</div>${deltaHtmlMensal(atual.series,anterior.series)}</div>
-     <div class="monthlyMetric"><div class="v">${avgDur.toFixed(0)} min</div><div class="k">duração média</div>${deltaHtmlMensal(avgDur,anterior.diasMusculacao.size?anterior.duracao/anterior.diasMusculacao.size:0)}</div>
+     <div class="monthlyMetric"><div class="v">${avgDur.toFixed(0)} min</div><div class="k">duração média</div>${deltaHtmlMensal(avgDur,anterior.sessoes.length?anterior.duracao/anterior.sessoes.length:0)}</div>
    </div>
  </div>
 
@@ -2572,7 +2636,7 @@ function gp54PRs(records){return records.filter(t=>{let p=gp54Earlier(t);return 
 function renderHomeRedesign(){
  const today=gp54Today(),start=new Date();start.setHours(0,0,0,0);start.setDate(start.getDate()-start.getDay());const names=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],days=Array.from({length:7},(_,i)=>{let d=new Date(start);d.setDate(d.getDate()+i);let key=localDateKey(d);return{d,key,...gp54Status(key)}});let active=days.filter(d=>d.training||d.cardio).length;
  document.getElementById('weekCompletionBadge').textContent=active+'/7 ativos';document.getElementById('weekRangeLabel').textContent=days[0].d.toLocaleDateString('pt-BR',{day:'numeric',month:'short'})+' – '+days[6].d.toLocaleDateString('pt-BR',{day:'numeric',month:'short'});
- document.getElementById('homeWeekStrip').innerHTML=days.map((x,i)=>'<button class="weekDayCard '+x.type+(x.key===today?' today':'')+'" onclick="gp54NavigateDay(\''+x.key+'\')" aria-label="'+x.d.toLocaleDateString('pt-BR')+' '+gp54Esc(x.letter||'Sem registro')+'"><div class="weekDayName">'+names[i]+'</div><div class="weekDayNumber">'+x.d.getDate()+'</div><div class="weekStatusCircle">'+({train:'✓',cardio:'⌁',rest:'–',fail:'×',plan:'◌',empty:'·'}[x.type])+'</div><div class="weekStatusText">'+gp54Esc(x.letter||'—')+(x.training&&x.cardio?' +':'')+'</div></button>').join('');
+ document.getElementById('homeWeekStrip').innerHTML=days.map((x,i)=>'<button class="weekDayCard '+x.type+(x.training&&x.cardio?' gp56Both':'')+(x.key===today?' today':'')+'" onclick="gp54NavigateDay(\''+x.key+'\')" aria-label="'+x.d.toLocaleDateString('pt-BR')+' '+gp55Esc(gp56DayLabel(x))+'"><div class="weekDayName">'+names[i]+'</div><div class="weekDayNumber">'+x.d.getDate()+'</div><div class="weekStatusCircle">'+({train:'✓',cardio:'⌁',rest:'–',fail:'×',plan:'◌',empty:'·'}[x.type])+'</div><div class="weekStatusText">'+gp54Esc(x.letter||'—')+'</div>'+(x.training&&x.cardio?'<span class="gp56WeekCardio">Card</span>':'')+'</button>').join('');
  let status=gp54Status(today),current=status.sessions.at(-1),next=[...db.planejamentos].filter(p=>p.data>today&&p.tipo==='treinoPlanejado').sort((a,b)=>a.data.localeCompare(b.data))[0],plan=status.plan,group=groupById(sessao?.grupoId||current?.grupoId||(plan?.tipo==='treinoPlanejado'?plan.grupoId:'')||status.groupIds[0]||next?.grupoId),ts=current?sessaoTreinos(current):[],title=sessao?'Sessão em andamento':current||status.training?'Treino de hoje':plan?'Planejamento de hoje':next?'Próximo treino':'Seu próximo treino',description=sessao?'Em andamento':status.training?'Concluído':plan?.tipo==='cardioPlanejado'?'Cardio planejado':plan?.tipo==='descansoPlanejado'?'Descanso planejado':next?fmtDate(next.data+'T12:00:00'):'Escolha sua ficha';
  let name=group&&(!plan||plan.tipo==='treinoPlanejado'||status.training||sessao)?group.nome:plan?.tipo==='cardioPlanejado'?'Cardio':plan?.tipo==='descansoPlanejado'?'Descanso':'Vamos treinar?';
  const box=document.getElementById('todayWorkoutCard');box.innerHTML='<div class="gp54ExSub">'+gp54Esc(title)+' · '+gp54Esc(description)+'</div><div class="todayWorkoutName" style="margin-top:7px">'+gp54Esc(name)+'</div><div class="gp54Gym">Academia: <b>'+gp54Esc(gp54GymName(gp53Gym()))+'</b></div><div class="gp54Tiles"><div class="gp54Tile"><small>'+(current?'Volume':'Exercícios da ficha')+'</small><div class="gp54Number">'+(current?gp54Money(sessaoVolume(current))+' kg':group?db.exercicios.filter(e=>e.grupoId===group.id&&!e.arquivado).length:'—')+'</div></div><div class="gp54Tile"><small>'+(current?'Duração':'Dias ativos no mês')+'</small><div class="gp54Number">'+(current?(current.duracaoMin||0)+' min':[...gp54ActivityDates()].filter(d=>d.startsWith(today.slice(0,7))).length)+'</div></div></div><div class="gp54PrimaryRow"><button onclick="gp54GoTrain()">'+(sessao?'Continuar treino':'Abrir treino')+'</button><button class="secondary" onclick="gp54NavigateDay(\''+today+'\')">Ver dia</button></div>';
@@ -2642,7 +2706,7 @@ const GP55_TYPES={work:'Trabalho',warmup:'Aquecimento',drop:'Drop-set',biset:'Bi
 const GP55_GROUPS={chest:'Peito',back:'Costas',traps:'Trapézio',shoulder:'Ombros',biceps:'Bíceps',triceps:'Tríceps',forearm:'Antebraços',quad:'Quadríceps',ham:'Posteriores de coxa',glute:'Glúteos',adductor:'Adutores',abductor:'Abdutores',calf:'Panturrilhas',core:'Abdômen',lumbar:'Lombar',leg:'Pernas',neck:'Pescoço',generic:'Outros'};
 let gp55Pref={compact:false,wake:false};
 try{gp55Pref={...gp55Pref,...JSON.parse(localStorage.getItem(GP55_PREF_KEY)||'{}')}}catch{}
-let gp55Rest={seconds:60,left:60,deadline:null},gp55Wake=null,gp55SnapshotError='',gp55WeekOffset=0,gp55MapKey='chest',gp55CycleA='',gp55CycleB='';
+let gp55Rest={seconds:60,left:60,deadline:null},gp55Wake=null,gp55SnapshotError='',gp55WeekOffset=0,gp55MapKey='',gp55CycleA='',gp55CycleB='';
 function gp55Type(s){return Object.hasOwn(GP55_TYPES,s?.tipo55)?s.tipo55:'work'}
 function gp55IsWork(s){return ['work','biset'].includes(gp55Type(s))}
 function gp55Work(sets){return (sets||[]).filter(gp55IsWork)}
@@ -2702,15 +2766,49 @@ function gp55MetricTiles(items){return '<div class="gp54Tiles">'+items.map(([n,v
 function gp55ComparisonList(a,b){let comp=gp55ComparableStats(a,b);return comp.length?'<div class="gp55MovementList">'+comp.map(c=>'<div class="gp55Movement"><div><b>'+gp55Esc(gp55Name(exerciseById(c.x.id)))+'</b><small>'+gp55Esc(c.x.ctx.split('::')[1]||'')+'</small><small>'+gp55SetText(c.y)+' → '+gp55SetText(c.x)+'</small></div><span class="gp55Delta '+c.delta.cls+'">'+c.delta.text+'</span></div>').join('')+'</div>':'<p class="muted">Ainda não há exercícios com equipamento comparável nos dois períodos.</p>'}
 function gp55RenderWeekly(){let box=document.getElementById('gp55Weekly');if(!box)return;let start=gp55Shift(gp55WeekStart(),gp55WeekOffset*7),end=gp55Shift(start,6),cut=end>gp54Today()?gp54Today():end,previousStart=gp55Shift(start,-7),previousEnd=gp55Shift(cut,-7),s=gp55Stats(start,cut),p=gp55Stats(previousStart,previousEnd),pct=s.plans?Math.round(s.done/s.plans*100)+'%':'—';box.innerHTML='<div class="card"><div class="gp55PeriodNav"><button class="secondary" onclick="gp55WeekOffset--;gp55RenderWeekly()" aria-label="Semana anterior">‹</button><div><b>'+gp55FormatDay(start)+' – '+gp55FormatDay(end)+'</b><small>'+(gp55WeekOffset===0?'Semana atual':'Semana anterior')+'</small></div><button class="secondary" '+(gp55WeekOffset===0?'disabled':'')+' onclick="gp55WeekOffset++;gp55RenderWeekly()" aria-label="Próxima semana">›</button></div>'+gp55MetricTiles([['Dias ativos',s.dates.length],['Séries de trabalho',s.work],['Volume de trabalho',gp54Money(s.vol)+' kg'],['Recordes',s.prs.length],['Sessões',s.sessions.length],['Planejamento cumprido',pct]])+'<p class="muted">'+(s.plans?s.done+' de '+s.plans+' dias planejados cumpridos. Descanso exige marcação registrada.':'Sem planejamento registrado no período.')+'</p></div><div class="card"><div class="title">Comparativo com a semana anterior</div><div class="gp55CompareRow gp55CompareHeader"><span></span><span>Anterior</span><span>Atual</span><span>Diferença</span></div>'+[['Dias ativos',p.dates.length,s.dates.length],['Séries',p.work,s.work],['Volume kg',p.vol,s.vol]].map(([n,v,c])=>'<div class="gp55CompareRow gp55ReportRow"><span>'+n+'</span><span>'+gp54Money(v)+'</span><b>'+gp54Money(c)+'</b><span>'+((c-v)>0?'+':'')+gp54Money(c-v)+'</span></div>').join('')+'<p class="muted">A semana em andamento é comparada com os mesmos dias da semana anterior. Volume é carga × reps, não uma medida de força entre máquinas.</p></div><div class="card"><div class="title">Melhores séries por equipamento</div>'+gp55ComparisonList(s.records,p.records)+'<small class="muted">Melhor carga e, em caso de empate, mais repetições. Não é avaliação clínica nem meta de hipertrofia.</small></div><div class="card"><div class="title">Recordes registrados</div>'+(s.prs.length?s.prs.map(r=>'<div class="gp55Movement"><div><b>'+gp55Esc(gp55Name(exerciseById(r.t.exercicioId)))+'</b><small>'+r.kind+' · '+fmtDate(r.t.data)+'</small></div><span class="gp55Delta up">'+gp55Esc(r.value)+'</span></div>').join(''):'<p class="muted">Nenhum novo recorde comparável.</p>')+'</div><div class="card"><div class="title">Distribuição muscular</div>'+gp54Bars(Object.entries(s.muscles).map(([k,x])=>[GP55_GROUPS[k],x.sets]).sort((a,b)=>b[1]-a[1]))+'<small class="muted">Apenas o músculo principal cadastrado; séries auxiliares não são duplicadas.</small></div>'}
 /* Schematic anterior/posterior map; accessible group list also provides all categories. */
-const GP55_BODY='<path class="gp55Body" d="M45 12c-7 0-11 5-11 12s3 13 8 15l-2 6-16 6c-7 4-10 12-12 24l-5 31-4 13 4 10 6-3 3-12 9-30 4-8 3 26-4 25 2 27 5 25 1 25 5 15h9l1-15-1-26 3-29 2-19 2 19 3 29-1 26 1 15h9l5-15 1-25 5-25 2-27-4-25 3-26 4 8 9 30 3 12 6 3 4-10-4-13-5-31c-2-12-5-20-12-24l-16-6-2-6c5-2 8-8 8-15s-4-12-11-12z" transform="translate(15,1) scale(.8,1)"/>';
-// Local SVG coordinates use a compact body with mirrored arms and legs.
-const GP55_MAP_FRONT={neck:'M51 43l6 1 3 11-8-3z M69 43l-6 1-3 11 8-3z',chest:'M59 55l-14-4-9 7 4 17 9 3 10-4z M61 55l14-4 9 7-4 17-9 3-10-4z',shoulder:'M34 55c-7 2-10 8-11 17l11 5 6-17z M86 55c7 2 10 8 11 17l-11 5-6-17z',biceps:'M26 77l8 4-4 20-6 5-2-8z M94 77l-8 4 4 20 6 5 2-8z',forearm:'M23 107l7-3-5 24-6 4 1-13z M97 107l-7-3 5 24 6 4-1-13z',core:'M48 80h11v12H48z M61 80h11v12H61z M48 94h11v12H48z M61 94h11v12H61z M49 108h10v11l-8-4z M61 108h10l-2 7-8 4z',abductor:'M39 113l8 6-3 19-5 7-3-19z M81 113l-8 6 3 19 5 7 3-19z',adductor:'M56 128l-8 7 1 18 7-7z M64 128l8 7-1 18-7-7z',quad:'M39 146l8-8 5 16-4 21-8 9-2-21z M81 146l-8-8-5 16 4 21 8 9 2-21z',calf:'M40 189l9-8-1 21-3 21-5-1 1-18z M80 189l-9-8 1 21 3 21 5-1-1-18z'};
-const GP55_MAP_BACK={traps:'M52 44l-12 7 10 14 10 19 10-19 10-14-12-7-3 12-5-4-5 4z',shoulder:'M34 55c-7 2-10 8-11 17l11 5 6-17z M86 55c7 2 10 8 11 17l-11 5-6-17z',back:'M40 73l17 16-2 21-12-11-5-16z M80 73l-17 16 2 21 12-11 5-16z',triceps:'M26 77l8 4-4 20-6 5-2-8z M94 77l-8 4 4 20 6 5 2-8z',forearm:GP55_MAP_FRONT.forearm,lumbar:'M54 109l5-14v21l-7-1z M66 109l-5-14v21l7-1z',glute:'M40 115l18 5-2 17-10 3-8-6z M80 115l-18 5 2 17 10 3 8-6z',ham:'M39 145l11-3 2 14-4 21-7 4-3-18z M81 145l-11-3-2 14 4 21 7 4 3-18z',calf:'M40 185q6-8 10 2l-2 15-3 20-5-1 1-17z M80 185q-6-8-10 2l2 15 3 20 5-1-1-17z'};
-// Shared original silhouette drawn to align with the region paths.
-const GP55_SILHOUETTE='<path class="gp55Body" d="M60 13c-9 0-13 7-13 16 0 8 4 12 7 13l-3 7-15 4c-9 3-12 8-14 21l-4 28-6 24 1 9 5 2 5-5 3-10 10-30 3-11 2 25-3 18 1 25 1 30 1 17-1 24-4 5 1 5h12l2-7 2-25 4-22 3-27 4-24 4 24 3 27 4 22 2 25 2 7h12l1-5-4-5-1-24 1-17 1-30 1-25-3-18 2-25 3 11 10 30 3 10 5 5 5-2 1-9-6-24-4-28c-2-13-5-18-14-21l-15-4-3-7c3-1 7-5 7-13 0-9-4-16-13-16z"/>';
-function gp55MapSVG(side,map){let shapes=side==='front'?GP55_MAP_FRONT:GP55_MAP_BACK;return '<svg viewBox="0 0 120 242" class="gp55BodyMap" role="group" aria-label="'+(side==='front'?'Vista anterior':'Vista posterior')+'">'+GP55_SILHOUETTE+Object.entries(shapes).map(([k,d])=>'<path d="'+d+'" class="gp55Region '+(gp55MapKey===k?'selected':'')+'" style="--strength:'+Math.min(.85,.12+(map[k]?.sets||0)*.065)+'" role="button" tabindex="0" aria-label="'+GP55_GROUPS[k]+' '+(map[k]?.sets||0)+' séries" onclick="gp55SelectMuscle(\''+k+'\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();gp55SelectMuscle(\''+k+'\')}"><title>'+GP55_GROUPS[k]+' · '+(map[k]?.sets||0)+' séries</title></path>').join('')+'</svg>'}
-function gp55RenderMap(){let box=document.getElementById('gp55MuscleMap');if(!box)return;let start=gp55WeekStart(),m=gp55MuscleSummary(gp55PeriodRecords(start,gp54Today())),k=gp55MapKey,z=m[k],last=gp55LastMuscleDate(k);box.innerHTML='<div class="card"><div class="title">Mapa muscular da semana</div><div class="muted">'+gp55FormatDay(start)+' – '+gp55FormatDay(gp54Today())+' · toque em uma região</div><div class="gp55MapGrid"><div>'+gp55MapSVG('front',m)+'<small>Frente</small></div><div>'+gp55MapSVG('back',m)+'<small>Costas</small></div></div><div class="gp55MapLegend"><span>Menos séries</span><i></i><span>Mais séries</span></div><label>Grupo muscular<select onchange="gp55SelectMuscle(this.value)">'+Object.entries(GP55_GROUPS).map(([v,n])=>'<option value="'+v+'" '+(k===v?'selected':'')+'>'+n+' · '+(m[v]?.sets||0)+'</option>').join('')+'</select></label><div class="gp55MapInfo"><div class="gp55MapInfoHead"><div class="gp54ExIcon">'+gp541MuscleIcon({musculo:GP55_GROUPS[k]})+'</div><div><b>'+GP55_GROUPS[k]+'</b><small>'+ (z?.sets||0)+' séries de trabalho · '+(z?.days.size||0)+' dias na semana</small></div></div><small>'+ (last?'Último trabalho registrado: '+gp55FormatDay(last)+' · '+Math.max(0,gp55RangeDays(last,gp54Today())-1)+' dia(s) atrás':'Sem registro de trabalho neste grupo')+'</small>'+ (z?.exercises.size?[...z.exercises].map(([id,x])=>'<button class="secondary gp55MapEx" onclick="gp55MuscleHistory('+gp55Arg(id)+')"><span>'+gp55Esc(gp55Name(exerciseById(id)))+'</span><b>'+x.sets+' séries ›</b></button>').join(''):'<p class="muted">Sem exercícios registrados nesta semana.</p>')+'</div><small class="muted">Mapa esquemático. Conta somente o músculo principal e séries de trabalho/bi-set, sem duplicar os músculos secundários. Grupos não desenhados podem ser selecionados na lista.</small></div>'}
-function gp55SelectMuscle(k){if(!GP55_GROUPS[k])return;gp55MapKey=k;gp55RenderMap()}
+/* Map diagram: mirrored anatomical regions share a single hit target/group.
+   The fill encodes workload ONLY; selection is an independent contour. */
+const GP55_MAP_FRONT={
+ neck:'M68 43 Q68 49 62 54 L77 66 Q76 51 75 45 Z',
+ chest:'M77 66 Q70 60 62 60 Q54 61 46 69 Q47 81 53 88 Q61 93 77 84 Z',
+ shoulder:'M45 62 Q35 63 30 72 Q25 81 28 91 L42 97 Q48 88 48 76 Z',
+ biceps:'M29 94 Q36 99 42 100 Q43 110 39 122 L34 133 Q29 135 25 130 Q24 117 29 94 Z',
+ forearm:'M25 137 Q31 141 37 134 Q37 149 30 165 L25 177 Q21 180 17 174 L20 154 Z',
+ core:'M77 89 Q68 94 60 93 L62 105 Q69 108 77 105 Z M77 108 Q69 111 63 108 L65 119 Q70 122 77 119 Z M77 122 Q70 125 66 122 Q70 132 77 137 Z',
+ abductor:'M53 123 Q58 129 65 136 L60 149 Q53 157 50 168 Q46 156 47 143 Z',
+ adductor:'M72 141 Q76 148 77 156 L70 182 Q65 192 64 200 Q61 188 63 172 Q65 155 72 141 Z',
+ quad:'M50 164 Q54 151 61 146 Q65 151 63 165 Q58 185 62 195 L60 210 Q54 214 51 205 Q46 186 50 164 Z',
+ calf:'M51 221 Q57 216 61 222 Q64 232 61 245 L56 272 L51 274 Q51 251 48 239 Q46 231 51 221 Z'
+};
+const GP55_MAP_BACK={
+ neck:'M69 43 L76 47 L77 57 L68 53 Z',
+ traps:'M66 48 Q64 53 61 57 L47 63 Q59 72 64 86 L77 101 L77 64 Q70 58 66 48 Z',
+ shoulder:'M45 62 Q35 63 30 72 Q25 81 28 91 L42 97 Q48 88 48 76 Z',
+ back:'M49 76 Q56 84 62 90 L76 104 L73 119 Q67 124 61 130 Q55 125 52 114 Q49 98 49 76 Z',
+ triceps:'M29 94 Q36 99 42 100 Q43 113 39 125 L34 133 Q29 135 25 130 Q24 117 29 94 Z',
+ forearm:GP55_MAP_FRONT.forearm,
+ lumbar:'M77 104 L70 122 Q65 129 65 135 L76 141 Z',
+ glute:'M50 129 Q58 128 65 137 Q72 142 77 144 L74 156 Q68 168 58 165 Q49 163 47 151 Z',
+ ham:'M48 169 Q54 165 60 169 Q68 175 67 183 Q65 194 61 209 L55 212 Q48 208 48 194 Z',
+ calf:'M51 221 Q57 215 62 222 Q66 232 61 248 L56 272 L51 274 Q52 252 48 241 Q45 228 51 221 Z'
+};
+const GP55_SILHOUETTE='<path class="gp55Body" d="M66 44 Q64 49 60 52 L43 58 Q29 62 25 79 L25 87 Q22 103 21 124 L19 138 L14 165 Q12 174 13 181 L16 190 Q18 193 21 189 L24 187 L27 178 L31 168 L40 143 Q43 138 44 127 L49 99 Q51 112 47 129 Q42 149 45 170 L45 197 Q47 212 45 222 Q43 237 47 251 L48 273 Q46 279 42 282 L41 287 Q43 290 52 290 L62 290 Q65 287 64 280 L63 268 L66 246 Q70 233 67 218 L71 198 Q76 177 79 160 Q80 157 81 160 Q84 177 89 198 L93 218 Q90 233 94 246 L97 268 L96 280 Q95 287 98 290 L108 290 Q117 290 119 287 L118 282 Q114 279 112 273 L113 251 Q117 237 115 222 Q113 212 115 197 L115 170 Q118 149 113 129 Q109 112 111 99 L116 127 Q117 138 120 143 L129 168 L133 178 L136 187 L139 189 Q142 193 144 190 L147 181 Q148 174 146 165 L141 138 L139 124 Q138 103 135 87 L135 79 Q131 62 117 58 L100 52 Q96 49 94 44 Q100 39 101 27 Q101 10 89 7 Q80 4 71 7 Q59 10 59 27 Q60 39 66 44Z"/>';
+function gp551HeatLevel(count){return count<=0?0:count<=4?1:count<=9?2:count<=14?3:4}
+function gp55MapSVG(side,map){
+ let shapes=side==='front'?GP55_MAP_FRONT:GP55_MAP_BACK;
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 0 144 296" class="gp55BodyMap" role="group" aria-label="'+(side==='front'?'Vista anterior':'Vista posterior')+'">'+GP55_SILHOUETTE+'<path class="gp551Guide" d="'+(side==='front'?'M80 58 V139 M72 96 H77 M72 106 H77 M72 116 H77 M83 96 H88 M83 106 H88 M83 116 H88':'M80 57 V144')+'"/>'+Object.entries(shapes).map(([k,d])=>{
+ const count=map[k]?.sets||0,selected=gp55MapKey===k,level=gp551HeatLevel(count);
+ return '<g class="gp55Region gp551Level'+level+(selected?' selected':'')+'" data-muscle="'+k+'" data-count="'+count+'" role="button" tabindex="0" aria-pressed="'+selected+'" aria-label="'+GP55_GROUPS[k]+' · '+count+' séries" onclick="gp55SelectMuscle(\''+k+'\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();gp55SelectMuscle(\''+k+'\')}"><title>'+GP55_GROUPS[k]+' · '+count+' séries</title><path d="'+d+'"/><path transform="translate(160 0) scale(-1 1)" d="'+d+'"/></g>'
+ }).join('')+'</svg>'
+}
+function gp55RenderMap(){
+ const box=document.getElementById('gp55MuscleMap');if(!box)return;
+ const today=gp54Today(),start=gp55WeekStart(today),m=gp55MuscleSummary(gp55PeriodRecords(start,today)),k=gp55MapKey,valid=!!GP55_GROUPS[k],z=valid?m[k]:null,last=valid?gp55LastMuscleDate(k):null,total=Object.values(m).reduce((n,x)=>n+x.sets,0);
+ const legend=[['0','Sem séries'],['1–4','1 a 4 séries'],['5–9','5 a 9 séries'],['10–14','10 a 14 séries'],['15+','15 séries ou mais']];
+ const details=valid?'<div class="gp55MapInfo"><div class="gp55MapInfoHead"><div class="gp54ExIcon">'+gp541MuscleIcon({musculo:GP55_GROUPS[k]})+'</div><div><b>'+GP55_GROUPS[k]+'</b><small>'+ (z?.sets||0)+' séries de trabalho · '+(z?.days.size||0)+' dias na semana</small></div></div><small>'+ (last?'Último trabalho registrado: '+gp55FormatDay(last)+' · '+Math.max(0,gp55RangeDays(last,today)-1)+' dia(s) atrás':'Sem registro de trabalho neste grupo')+'</small>'+ (z?.exercises.size?[...z.exercises].map(([id,x])=>'<button class="secondary gp55MapEx" onclick="gp55MuscleHistory('+gp55Arg(id)+')"><span>'+gp55Esc(gp55Name(exerciseById(id)))+'</span><b>'+x.sets+' séries ›</b></button>').join(''):'<p class="muted">Sem exercícios registrados nesta semana.</p>')+'</div>':'<p class="muted gp551MapHint">Toque em um músculo para ver seus exercícios e séries.</p>';
+ box.innerHTML='<div class="card gp551MapCard"><div class="title">Mapa muscular da semana</div><div class="gp551MapMeta"><span>'+gp55FormatDay(start)+' – '+gp55FormatDay(today)+'</span><b>'+total+' séries de trabalho</b></div><div class="gp55MapGrid"><div>'+gp55MapSVG('front',m)+'<small>Frente</small></div><div>'+gp55MapSVG('back',m)+'<small>Costas</small></div></div><div class="gp551LegendTitle">Séries por grupo muscular</div><div class="gp55MapLegend">'+legend.map(([n,title],i)=>'<span class="gp551LegendItem" title="'+title+'"><i class="gp551Level'+i+'"></i><small>'+n+'</small></span>').join('')+'</div><label class="gp551MapSelect">Grupo muscular<select aria-label="Grupo muscular" onchange="gp55SelectMuscle(this.value)"><option value="" '+(!valid?'selected':'')+'>Selecione um músculo</option>'+Object.entries(GP55_GROUPS).map(([v,n])=>'<option value="'+v+'" '+(k===v?'selected':'')+'>'+n+' · '+(m[v]?.sets||0)+'</option>').join('')+'</select></label>'+details+'<small class="muted gp551MapFoot">O contorno destaca o músculo selecionado. A cor representa a quantidade de séries de trabalho, não uma meta. Considera o músculo principal cadastrado; grupos genéricos aparecem na lista.</small></div>';
+}
+function gp55SelectMuscle(k){if(k!==''&&!GP55_GROUPS[k])return;gp55MapKey=k;gp55RenderMap()}
 function gp55MuscleHistory(id){gp54HistMuscle='';gp54HistGym='all';gp54HistEq='';gp54HistDays=0;showTab('historico');setNovoHistoryMode('exercicio');selecionarExercicioHistorico(id)}
 /* Explicit date-based training cycles; never rewrite historical records. */
 function gp55Cycles(){return Array.isArray(db.ciclos55)?db.ciclos55:[]}
@@ -2746,11 +2844,167 @@ gp54SetAnalysis=function(tab){gp54AnalysisTab=tab;for(let t of ['dia','evolucao'
 const gp55OldSettings=gp54Settings;gp54Settings=function(){gp55OldSettings();document.getElementById('gp54Settings').innerHTML+='<div class="title" style="margin-top:16px">Durante o treino</div><label class="gp54SettingsRow">Modo compacto<input type="checkbox" '+(gp55Pref.compact?'checked':'')+' onchange="gp55SetPref(\'compact\',this.checked)"></label><label class="gp54SettingsRow">Manter tela ligada<input type="checkbox" '+(gp55Pref.wake?'checked':'')+' onchange="gp55SetPref(\'wake\',this.checked)"></label><small class="muted">Tela ligada depende do suporte do navegador e só funciona enquanto o app está visível.</small>';document.getElementById('gp54Theme').value=gp54Pref.theme;gp55BackupPanel()};
 const gp55OldTab=showTab;showTab=function(t){gp55OldTab(t);gp55UpdateWake()};
 const gp55OldFinish=finalizarSessao;finalizarSessao=function(){let old=sessao;gp55OldFinish();if(old&&!sessao){gp55PauseTimer();gp55Snapshot(false,true)}};
-const gp55OldCardio=gpCardioSave;gpCardioSave=function(d){gp55OldCardio(d);gp55Snapshot(false,true)};
+const gp55OldCardio=gpCardioSave;gpCardioSave=function(d){gp55OldCardio(d);gp55Snapshot(false,true);safeCall(renderResumo,"resumo cardio");safeCall(renderRelatorioMensalInteligente,"relatorio cardio")};
 const gp55OldSave=save;save=function(){try{gp55OldSave()}catch(e){alert('Não foi possível salvar. Exporte seus dados antes de liberar armazenamento.');throw e}};
 const gp55OldSaveActive=saveActive;saveActive=function(){try{gp55OldSaveActive()}catch(e){alert('Não foi possível salvar esta sessão. Exporte seus dados antes de sair.');throw e}};
 const gp55OldReuse=gp53ReuseChange;gp53ReuseChange=function(){gp55OldReuse();let e=exerciseById(document.getElementById('gp53Reuse').value);if(e)gp55SetPlanFields(gp55Plan(e))};
 gp53Sub=gp55Substitute;
+
+/* V56: distinct sessions, combined activity days, and safe deletion. */
+let gp56HistoryId='';
+function gp56MarkKind(value){
+ const t=String(value||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ return ['cardio','card','ca'].includes(t)?'cardio':t;
+}
+function gp56ActivityFacts(date){
+ const sessions=db.sessoes.filter(s=>s.id!==sessao?.id&&dataLocalRegistro(s.data)===date);
+ const linked=new Set(db.sessoes.flatMap(s=>s.treinoIds||[]).concat(sessao?.treinoIds||[]));
+ const records=db.treinos.filter(t=>!linked.has(t.id)&&dataLocalRegistro(t.data)===date);
+ const marks=db.marcacoes.filter(m=>dataLocalRegistro(m.data)===date);
+ const cardioSessions=gpCardioData().sessoes.filter(s=>dataLocalRegistro(s.data)===date);
+ const manualTraining=marks.filter(m=>['treino','treinocardio'].includes(gp56MarkKind(m.tipo)));
+ const manualCardio=marks.some(m=>['cardio','treinocardio'].includes(gp56MarkKind(m.tipo)));
+ return {sessions,records,marks,cardioSessions,manualTraining,manualCardio};
+}
+gp54Status=function(date){
+ const f=gp56ActivityFacts(date);
+ const training=!!(f.sessions.length||f.records.length||f.manualTraining.length);
+ const cardio=!!(f.cardioSessions.length||f.manualCardio);
+ const groupIds=[...new Set([...f.sessions.map(s=>s.grupoId),...f.records.map(t=>t.grupoId||exerciseById(t.exercicioId)?.grupoId),...f.manualTraining.map(m=>m.grupoId)].filter(Boolean))];
+ const plan=db.planejamentos.find(p=>dataLocalRegistro(p.data)===date);
+ const type=training?'train':cardio?'cardio':f.marks.some(m=>gp56MarkKind(m.tipo)==='descanso')?'rest':f.marks.some(m=>gp56MarkKind(m.tipo)==='falha')?'fail':plan?'plan':'empty';
+ const letter=training?[...new Set(groupIds.map(id=>groupById(id)?.letra||'T'))].join('+')||'T':cardio?'Card':type==='rest'?'Desc':type==='fail'?'F':plan?(plan.tipo==='treinoPlanejado'?(groupById(plan.grupoId)?.letra||'T'):plan.tipo==='cardioPlanejado'?'Card':'Desc'):'';
+ return {...f,training,cardio,type,letter,plan,groupIds};
+};
+gp54ActivityDates=function(){
+ const linked=new Set(db.sessoes.flatMap(s=>s.treinoIds||[]).concat(sessao?.treinoIds||[]));
+ return new Set([...db.sessoes.filter(s=>s.id!==sessao?.id).map(s=>dataLocalRegistro(s.data)),
+ ...db.treinos.filter(t=>!linked.has(t.id)).map(t=>dataLocalRegistro(t.data)),
+ ...db.marcacoes.filter(m=>['treino','cardio','treinocardio'].includes(gp56MarkKind(m.tipo))).map(m=>dataLocalRegistro(m.data)),
+ ...gpCardioData().sessoes.map(s=>dataLocalRegistro(s.data))].filter(Boolean));
+};
+function gp56DayLabel(o){
+ return [o.training?'Musculação '+o.letter:'',o.cardio?'Cardio':'',!o.training&&!o.cardio?(o.type==='rest'?'Descanso':o.type==='fail'?'Falha':o.type==='plan'?'Planejado: '+o.letter:'Sem registro'):''].filter(Boolean).join(' + ');
+}
+renderCalendarioMensal=function(){
+ const y=calendarMonth.getFullYear(),m=calendarMonth.getMonth(),first=new Date(y,m,1),last=new Date(y,m+1,0);
+ document.getElementById('calendarTitle').textContent=first.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+ const days=['D','S','T','Q','Q','S','S'].map(x=>'<div class="calHead">'+x+'</div>');
+ for(let i=0;i<first.getDay();i++)days.push('<div></div>');
+ for(let d=1;d<=last.getDate();d++){
+  const k=localDateKey(new Date(y,m,d)),o=gp54Status(k),both=o.training&&o.cardio;
+  const cl=both?'done gp56Both':({train:'done',cardio:'cardio',rest:'rest',fail:'fail',plan:'plan',empty:''})[o.type];
+  days.push('<button class="day '+cl+(k===gp54Today()?' today':'')+'" onclick="gp54NavigateDay('+gp55Arg(k)+')" aria-label="'+gp55Esc(k+' · '+gp56DayLabel(o))+'"><span class="gp56CalNumber">'+d+'</span>'+(o.letter?'<span class="letter '+(o.letter.length>2?'long':'')+'">'+gp55Esc(o.letter)+'</span>':'')+(both?'<span class="gp56CalCardio">Card</span>':'')+'</button>');
+ }
+ document.getElementById('calendar').innerHTML=days.join('');
+};
+function gp56ApplyMark(date,kind,gid){
+ const current=gp56ActivityFacts(date),same=m=>dataLocalRegistro(m.data)===date;
+ const kindOf=m=>gp56MarkKind(m.tipo);
+ if(!['treino','cardio','treinocardio','descanso','falha'].includes(kind))return false;
+ if((kind==='descanso'||kind==='falha')&&(current.sessions.length||current.records.length||current.cardioSessions.length)){
+  alert('Nesta data há atividade registrada. Exclua a sessão correspondente no histórico se o registro estiver errado.');return false;
+ }
+ const old=db.marcacoes;
+ db.marcacoes=old.filter(m=>{
+  if(!same(m))return true;
+  if(kind==='descanso'||kind==='falha'||kind==='treinocardio')return false;
+  return kind==='treino'?kindOf(m)==='cardio':kindOf(m)==='treino';
+ });
+ if(kind==='treinocardio'||kind==='treino')db.marcacoes.push({id:uid(),data:date,tipo:'treino',grupoId:gid||''});
+ if(kind==='treinocardio'||kind==='cardio')db.marcacoes.push({id:uid(),data:date,tipo:'cardio',grupoId:''});
+ if(kind==='descanso'||kind==='falha')db.marcacoes.push({id:uid(),data:date,tipo:kind,grupoId:''});
+ try{save()}catch(e){db.marcacoes=old;return false}
+ renderAll();return true;
+}
+marcarDataEscolhida=function(){
+ const date=document.getElementById('dataMarcacao').value;
+ if(!date)return alert('Escolha uma data.');
+ gp56ApplyMark(date,gp56MarkKind(document.getElementById('tipoMarcacao').value),document.getElementById('grupoMarcacao').value);
+};
+marcarHoje=function(tipo){gp56ApplyMark(gp54Today(),gp56MarkKind(tipo),document.getElementById('grupoTreino')?.value||'')};
+limparDataEscolhida=function(){
+ const date=document.getElementById('dataMarcacao').value;
+ if(!date)return alert('Escolha uma data.');
+ const kind=gp56MarkKind(document.getElementById('tipoMarcacao').value);
+ const old=db.marcacoes;
+ db.marcacoes=old.filter(m=>dataLocalRegistro(m.data)!==date||!(gp56MarkKind(m.tipo)===kind||(kind==='treinocardio'&&['treino','cardio','treinocardio'].includes(gp56MarkKind(m.tipo)))));
+ try{save()}catch(e){db.marcacoes=old;return}
+ renderAll();
+};
+function gp56SessionTime(s){
+ const dt=new Date(s.data);return String(s.data||'').length>10&&!Number.isNaN(dt.getTime())?dt.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'';
+}
+function gp56SessionLabel(s){
+ return [fmtDate(dataLocalRegistro(s.data)+'T12:00:00'),gp56SessionTime(s),groupById(s.grupoId)?.nome||'Treino'].filter(Boolean).join(' · ');
+}
+function gp56HistorySelector(list,selected){
+ const el=document.getElementById('gp56HistorySession');
+ if(!el)return;
+ el.innerHTML='<option value="" disabled>'+(list.length?'Selecione a sessão':'Nenhuma sessão')+'</option>'+[...list].reverse().map(s=>'<option value="'+gp55Esc(s.id)+'">'+gp55Esc(gp56SessionLabel(s))+'</option>').join('');
+ el.value=selected?.id||'';el.disabled=!list.length;
+}
+function gp56ChooseSession(id){
+ const s=db.sessoes.find(x=>x.id===id&&x.id!==sessao?.id);
+ if(!s)return;
+ gp56HistoryId=s.id;document.getElementById('dataHistoricoSessao').value=dataLocalRegistro(s.data);renderHistoricoNovo();
+}
+function gp56HistoryChange(kind){
+ gp56HistoryId='';
+ if(kind==='group'){
+  const g=document.getElementById('grupoHistoricoSessao').value;
+  const last=[...db.sessoes].filter(s=>s.id!==sessao?.id&&(!g||s.grupoId===g)).sort((a,b)=>new Date(b.data)-new Date(a.data))[0];
+  if(last)document.getElementById('dataHistoricoSessao').value=dataLocalRegistro(last.data);
+ }
+ renderHistoricoNovo();
+}
+function gp56SessionDeletePlan(id){
+ const target=db.sessoes.find(s=>s.id===id&&s.id!==sessao?.id);if(!target)return null;
+ const protectedIds=new Set(db.sessoes.filter(s=>s.id!==id).flatMap(s=>s.treinoIds||[]).concat(sessao?.treinoIds||[]));
+ const removeIds=new Set((target.treinoIds||[]).filter(t=>!protectedIds.has(t)));
+ const records=db.treinos.filter(t=>removeIds.has(t.id));
+ return {target,removeIds,records,sessions:db.sessoes.filter(s=>s.id!==id), remaining:db.treinos.filter(t=>!removeIds.has(t.id))};
+}
+function gp56ConfirmDeletion(id){
+ const plan=gp56SessionDeletePlan(id);if(!plan)return alert('Sessão não encontrada ou ainda em andamento.');
+ const n=plan.records.length,sets=plan.records.reduce((a,t)=>a+(t.sets?.length||0),0);
+ const d=gp55Dialog('Excluir esta sessão?','<div class="gp56DeletePreview"><b>'+gp55Esc(gp56SessionLabel(plan.target))+'</b><span>'+n+' registro(s) de exercício · '+sets+' série(s)</span></div><p>Os registros exclusivos desta sessão serão apagados. Os demais treinos, a ficha de exercícios e o cardio serão mantidos. Marcações manuais do calendário também serão mantidas.</p><p class="gp56DeleteWarning">Esta ação não pode ser desfeita pelo histórico. Faça um backup se precisar recuperar a sessão depois.</p><button class="danger" id="gp56DeleteConfirm">Excluir definitivamente</button><button class="secondary" id="gp56DeleteCancel">Cancelar</button>');
+ d.querySelector('#gp56DeleteCancel').onclick=()=>d.close();
+ d.querySelector('#gp56DeleteConfirm').onclick=()=>{
+  const p=gp56SessionDeletePlan(id);if(!p){d.close();return}
+  const oldS=db.sessoes,oldT=db.treinos;
+  db.sessoes=p.sessions;db.treinos=p.remaining;
+  try{save()}catch(e){db.sessoes=oldS;db.treinos=oldT;return}
+  if(gp56HistoryId===id)gp56HistoryId='';
+  for(const t of p.records)if(!sessao&&!(activeSets[t.exercicioId]||[]).length)delete inputDraft[t.exercicioId];
+  try{saveActive()}catch(e){}
+  d.close();renderAll();if(gp54AnalysisTab==='semanal')gp55RenderWeekly();if(gp54AnalysisTab==='musculos')gp55RenderMap();if(gp54AnalysisTab==='ciclos')gp55RenderCycles();if(gp54AnalysisTab==='evolucao')gp54RenderEvolution();
+  alert('Sessão excluída. Histórico, recordes e calendário atualizados.');
+ };
+}
+gp54NavigateDay=function(k){
+ const o=gp54Status(k);if(o.sessions.length&&!o.cardio&&o.sessions.length===1)abrirResumoDia(k);else gp54Day(k);
+};
+gp54Day=function(k){
+ const o=gp54Status(k);
+ const d=gp55Dialog(new Date(k+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}),'<div class="gp56DaySummary">'+gp55Esc(gp56DayLabel(o))+'</div>'+
+ (o.training?'<div class="gp56DayBlock"><b>Musculação</b>'+o.sessions.map(s=>'<button class="secondary gp56DaySession" data-session="'+gp55Esc(s.id)+'">'+gp55Esc([gp56SessionTime(s),groupById(s.grupoId)?.nome||'Treino'].filter(Boolean).join(' · '))+'<small>'+sessaoTreinos(s).length+' exercícios · '+(s.duracaoMin||0)+' min</small></button>').join('')+(!o.sessions.length?'<small class="muted">Atividade registrada sem sessão detalhada.</small>':'')+'</div>':'')+
+ (o.cardio?'<div class="gp56DayBlock"><b>Cardio</b>'+o.cardioSessions.map(c=>'<div class="gp56CardioRow"><span>'+gp55Esc(c.protocoloNome||c.modalidade||c.tipo||'Cardio')+'</span><b>'+Math.round((Number(c.segundos)||0)/60)+' min</b></div>').join('')+(!o.cardioSessions.length?'<small class="muted">Cardio marcado manualmente.</small>':'')+'<button class="secondary" id="gp56DayCardio">Abrir aba Cardio</button></div>':'')+
+ (o.plan?'<small class="muted">Possui planejamento para este dia.</small>':'')+'<button class="secondary" id="gp56DayEdit">Editar / planejar dia</button><button class="secondary" id="gp56DayClose">Fechar</button>');
+ d.querySelectorAll('[data-session]').forEach(b=>b.onclick=()=>{const id=b.dataset.session;d.close();abrirResumoDia(k);document.getElementById('sessaoResumoSelect').value=id;renderResumoData()});
+ if(d.querySelector('#gp56DayCardio'))d.querySelector('#gp56DayCardio').onclick=()=>{d.close();showTab('cardio')};
+ d.querySelector('#gp56DayClose').onclick=()=>d.close();
+ d.querySelector('#gp56DayEdit').onclick=()=>{
+  d.close();for(const id of ['dataMarcacao','dataPlanejamento'])document.getElementById(id).value=k;
+  const p=document.querySelector('.calendarPanel details');p.open=true;
+  const mt=o.manualTraining[0];const kind=mt&&o.manualCardio?'treinoCardio':mt?'treino':o.manualCardio?'cardio':o.marks.find(m=>['descanso','falha'].includes(gp56MarkKind(m.tipo)))?.tipo||(o.training?'treino':o.cardio?'cardio':'treino');
+  document.getElementById('tipoMarcacao').value=kind;
+  if(mt)document.getElementById('grupoMarcacao').value=mt.grupoId||'';
+  else if(o.groupIds.length)document.getElementById('grupoMarcacao').value=o.groupIds[0];
+  if(o.plan){document.getElementById('tipoPlanejamento').value=o.plan.tipo;document.getElementById('grupoPlanejamento').value=o.plan.grupoId||''}
+  p.scrollIntoView({block:'start',behavior:'smooth'});
+ };
+};
 
 loadActive();gp53Init();gp55InitNewPlan();document.documentElement.classList.toggle("gp55Compact",gp55Pref.compact);gp55LoadTimer();preencherSelectsHistoricoNovo();renderAll();gp55Snapshot(false);gp54Settings();
 

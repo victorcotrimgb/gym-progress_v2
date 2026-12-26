@@ -1,2 +1,2 @@
-Gym Progress v55
-Mantenha o mesmo endereço do GitHub Pages e substitua todos os arquivos. Exporte um backup completo antes de atualizar. A chave de armazenamento foi mantida.
+Gym Progress v56
+Mantenha o mesmo endereço do GitHub Pages e substitua todos os arquivos. Exporte um backup completo antes de atualizar. As chaves de armazenamento foram mantidas.
